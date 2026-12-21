@@ -46,9 +46,16 @@ main.wide { max-width:1200px; margin:0 auto; padding:3.5rem 5vw 4rem; }
 .btn-primary { background:var(--tomato); color:#fff; } .btn-primary:hover { background:#A8401F; color:#fff; }
 .btn-secondary { background:#fff; border:2px solid var(--teal); color:var(--teal); }
 .habits { display:grid; gap:1.25rem; }
-.habits.five { grid-template-columns:repeat(5, minmax(0,1fr)); }
-.habits.three { grid-template-columns:repeat(3, minmax(0,1fr)); }
-h3.group { border-top:1.5px solid var(--line); padding-top:1rem; font-family:var(--sans); font-size:.85rem; letter-spacing:.06em; text-transform:uppercase; margin:1.75rem 0 .75rem; color:var(--muted); }
+.habit-groups { display:grid; grid-template-columns:5fr 3fr; gap:1.25rem; }
+.habit-group { border-radius:var(--radius); padding:1.4rem; }
+.good-group { background:var(--teal-tint); } .resp-group { background:var(--tomato-tint); }
+.good-group .habits { grid-template-columns:repeat(3, minmax(0,1fr)); }
+.resp-group .habits { grid-template-columns:1fr; }
+.habit-group .habit { background:#fff; }
+.habit-group h3.group { margin-top:0; }
+.good-group h3.group { color:var(--teal-dark); } .resp-group h3.group { color:#8A3318; }
+.habits-section .more { margin:1.25rem 0 0; }
+h3.group { font-family:var(--sans); font-size:.85rem; letter-spacing:.06em; text-transform:uppercase; margin:1.75rem 0 .75rem; color:var(--muted); }
 .habit { border-radius:var(--radius); padding:1.5rem; }
 .habit .num { font-family:var(--serif); font-weight:700; font-size:2.1rem; margin:0 0 .25rem; line-height:1; }
 .habit p { margin:0; font-size:.95rem; color:#3E3D39; }
@@ -70,8 +77,7 @@ h3.group { border-top:1.5px solid var(--line); padding-top:1rem; font-family:var
 
 @media (max-width: 900px) {
   .hero-text, .note-card, .panel, .callout { grid-column:1 / -1; }
-  .habits.five, .habits.three { grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .habit-groups { grid-template-columns:1fr; }
+  .good-group .habits { grid-template-columns:repeat(2, minmax(0,1fr)); }
 }
-@media (max-width: 520px) { .habits.five, .habits.three { grid-template-columns:1fr; } }
-.habits-panel { margin-top:3rem; padding:2rem; }
-.habits-panel .more { margin:1.5rem 0 0; }
+@media (max-width: 520px) { .good-group .habits { grid-template-columns:1fr; } }
