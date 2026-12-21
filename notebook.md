@@ -10,7 +10,7 @@ The Gemini Notebook (Google's new name for NotebookLM) is a practical guide to A
 
 <p class="buttons"><a class="btn btn-primary" href="{{ site.notebook_url }}" target="_blank" rel="noopener">Open the notebook</a></p>
 
-Free. Google asks you to sign in with any Google account (Gmail or other) to open it. New to Gemini Notebook? Google explains it in [NotebookLM is now Gemini Notebook](https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/).
+Free. Google asks you to sign in with any Google account (Gmail or other) to open it. New to Gemini Notebook? Google explains it in its [Gemini Notebook help page](https://support.google.com/gemininotebook/answer/16164461?hl=en).
 
 **Notebook sources last refreshed:** {{ site.notebook_refreshed }}
 

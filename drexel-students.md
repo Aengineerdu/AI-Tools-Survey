@@ -50,7 +50,7 @@ Early in the project, agree with your advisor how your team will use AI: which t
 
 ## 6. Jim Mitchell’s ChatGPT plugins (in development)
 
-Jim has built three ChatGPT plugins for senior design. All three are in testing development. They can be accessed through the Drexel ChatGPT Drexel community plugins.
+Jim has built three ChatGPT plugins for senior design. All three are in testing. They can be accessed through Drexel's ChatGPT community plugins.
 
 | Plugin | Use it for |
 | --- | --- |
