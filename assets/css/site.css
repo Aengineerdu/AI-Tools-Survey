@@ -1,14 +1,71 @@
-/* Placeholder styling. Replaced once Jim picks a look. */
-:root { --ink:#1F1E1C; --paper:#FBFAF7; --accent:#21409A; --line:#E6E1D8; }
-* { box-sizing: border-box; }
-body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size:1.0625rem; line-height:1.6; color:var(--ink); background:var(--paper); }
-a { color:var(--accent); }
-.skip { position:absolute; left:-999px; } .skip:focus { left:1rem; top:1rem; background:#fff; padding:.5rem; }
-.site-header { display:flex; flex-wrap:wrap; gap:1rem 2rem; align-items:center; justify-content:space-between; padding:1rem 4vw; background:#fff; border-bottom:1px solid var(--line); }
-.brand { font-weight:700; font-size:1.4rem; color:var(--ink); text-decoration:none; }
+/* Look C: Field notebook. Chosen by Jim 2026-12-21. */
+:root {
+  --paper:#F3EFE8; --card:#FFFDF8; --ink:#1F1E1C; --muted:#4A4944; --line:#E2DCD1;
+  --teal:#0F6F6D; --teal-dark:#0A4F4E; --teal-tint:#DCEFEE;
+  --tomato:#C4432A; --tomato-text:#A8401F; --tomato-tint:#FBE3DA;
+  --gold:#F5BB3C; --gold-text:#8A5A00; --gold-tint:#FCEFCF;
+  --blue:#21409A; --blue-tint:#E6E9F5;
+  --serif:"Source Serif 4", Georgia, serif;
+  --sans:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius:16px;
+}
+* { box-sizing:border-box; }
+body { margin:0; font-family:var(--sans); font-size:1.0625rem; line-height:1.6; color:var(--ink); background:var(--paper); }
+a { color:var(--teal); } a:hover { color:var(--teal-dark); }
+h1, h2, h3 { font-family:var(--serif); line-height:1.15; }
+h1 { font-size:clamp(2.2rem, 5vw, 3.9rem); margin:0 0 1.25rem; }
+h2 { font-size:clamp(1.5rem, 3vw, 2rem); margin:2.5rem 0 1rem; }
+h3 { font-size:1.2rem; font-family:var(--sans); margin:0 0 .5rem; }
+.skip { position:absolute; left:-999px; } .skip:focus { left:1rem; top:1rem; background:#fff; padding:.5rem 1rem; z-index:10; }
+
+/* Header and footer */
+.site-header { display:flex; flex-wrap:wrap; gap:.75rem 2rem; align-items:center; justify-content:space-between; padding:1.25rem 5vw; background:var(--teal); }
+.brand { font-family:var(--serif); font-weight:700; font-size:1.6rem; color:#fff; text-decoration:none; }
+.brand:hover { color:#fff; }
 .site-header nav { display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; }
-.site-header nav a { color:var(--ink); text-decoration:none; font-weight:500; }
-.site-header nav a[aria-current="page"] { text-decoration:underline; }
-main { max-width:70ch; margin:0 auto; padding:3rem 1.25rem; }
-.site-footer { display:flex; flex-wrap:wrap; gap:1rem; justify-content:space-between; padding:1.5rem 4vw; background:var(--ink); color:#D9D6CF; font-size:.9rem; }
+.site-header nav a { color:#fff; text-decoration:none; font-weight:500; font-size:.95rem; padding:.25rem 0; }
+.site-header nav a:hover, .site-header nav a[aria-current="page"] { text-decoration:underline; text-underline-offset:.3em; }
+.site-footer { display:flex; flex-wrap:wrap; gap:1rem; justify-content:space-between; padding:1.75rem 5vw; background:#2A2926; color:#DDD8CE; font-size:.9rem; }
 .site-footer a { color:#fff; }
+
+/* Layout */
+main.prose { max-width:72ch; margin:0 auto; padding:3.5rem 1.25rem 4rem; }
+main.wide { max-width:1200px; margin:0 auto; padding:3.5rem 5vw 4rem; }
+.eyebrow { margin:0 0 .75rem; font-weight:700; font-size:.85rem; letter-spacing:.06em; text-transform:uppercase; color:var(--tomato-text); }
+.lead { font-size:1.2rem; color:var(--muted); }
+.mark { background:linear-gradient(transparent 58%, var(--gold) 58%); }
+
+/* Home */
+.hero { display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); gap:2rem; align-items:start; }
+.hero-text { grid-column:span 7; }
+.note-card { grid-column:span 5; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:1.75rem; transform:rotate(1.2deg); box-shadow:0 6px 18px rgba(31,30,28,.08); }
+.note-card p:first-child { font-family:var(--serif); font-weight:700; font-size:1.35rem; margin:0 0 .5rem; }
+.note-card p { margin:0; color:var(--muted); }
+.buttons { display:flex; flex-wrap:wrap; gap:.9rem; margin-top:1.75rem; }
+.btn { display:inline-block; padding:.8rem 1.4rem; border-radius:12px; font-weight:700; text-decoration:none; min-height:44px; }
+.btn-primary { background:var(--tomato); color:#fff; } .btn-primary:hover { background:#A8401F; color:#fff; }
+.btn-secondary { background:#fff; border:2px solid var(--teal); color:var(--teal); }
+.habits { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1.25rem; }
+.habit { border-radius:var(--radius); padding:1.5rem; }
+.habit .num { font-family:var(--serif); font-weight:700; font-size:2.1rem; margin:0 0 .25rem; line-height:1; }
+.habit p { margin:0; font-size:.95rem; color:#3E3D39; }
+.h1c { background:var(--teal-tint); } .h1c .num { color:var(--teal); }
+.h2c { background:var(--tomato-tint); } .h2c .num { color:var(--tomato-text); }
+.h3c { background:var(--gold-tint); } .h3c .num { color:var(--gold-text); }
+.h4c { background:var(--blue-tint); } .h4c .num { color:var(--blue); }
+.split { display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); gap:1.25rem; margin-top:3rem; }
+.panel { grid-column:span 7; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:1.75rem; }
+.panel h2, .callout h2 { margin-top:0; font-size:1.6rem; }
+.chips { display:flex; flex-wrap:wrap; gap:.6rem; list-style:none; margin:0; padding:0; }
+.chips a { display:inline-block; border:1.5px solid var(--ink); color:var(--ink); padding:.4rem .9rem; border-radius:999px; text-decoration:none; font-weight:500; font-size:.95rem; }
+.chips a:hover { background:var(--ink); color:#fff; }
+.callout { grid-column:span 5; background:var(--teal); color:#fff; border-radius:var(--radius); padding:1.75rem; }
+.callout a { color:#fff; font-weight:700; }
+.status { display:inline-block; background:var(--gold-tint); color:var(--gold-text); font-weight:700; font-size:.8rem; padding:.15rem .6rem; border-radius:999px; }
+
+@media (max-width: 900px) {
+  .hero-text, .note-card, .panel, .callout { grid-column:1 / -1; }
+  .note-card { transform:none; }
+  .habits { grid-template-columns:repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 520px) { .habits { grid-template-columns:1fr; } }
