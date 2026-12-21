@@ -1,4 +1,4 @@
-# AI Tools Survey
+# AI Tools and Use
 
 Source for the AI Tools Survey website, a Jekyll site published with GitHub Pages at https://aengineerdu.github.io/AI-Tools-Survey/.
 
