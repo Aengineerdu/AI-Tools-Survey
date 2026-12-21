@@ -9,3 +9,4 @@ defaults:
     values: { layout: default }
 notebook_url: "https://notebook.google.com/notebook/c42a6f20-5e30-4c66-9d6e-b5325b32afff"
 notebook_refreshed: "not yet refreshed"
+sheet_url: "https://docs.google.com/spreadsheets/d/1qIju2AEzLGq99fOQ1mtxtEO8Ue4ASEoGhTqbqimI1tM"
