@@ -7,3 +7,5 @@ exclude: [README.md]
 defaults:
   - scope: { path: "" }
     values: { layout: default }
+notebook_url: "https://notebook.google.com/notebook/c42a6f20-5e30-4c66-9d6e-b5325b32afff"
+notebook_refreshed: "not yet refreshed"
