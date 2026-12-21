@@ -1,0 +1,14 @@
+/* Placeholder styling. Replaced once Jim picks a look. */
+:root { --ink:#1F1E1C; --paper:#FBFAF7; --accent:#21409A; --line:#E6E1D8; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size:1.0625rem; line-height:1.6; color:var(--ink); background:var(--paper); }
+a { color:var(--accent); }
+.skip { position:absolute; left:-999px; } .skip:focus { left:1rem; top:1rem; background:#fff; padding:.5rem; }
+.site-header { display:flex; flex-wrap:wrap; gap:1rem 2rem; align-items:center; justify-content:space-between; padding:1rem 4vw; background:#fff; border-bottom:1px solid var(--line); }
+.brand { font-weight:700; font-size:1.4rem; color:var(--ink); text-decoration:none; }
+.site-header nav { display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; }
+.site-header nav a { color:var(--ink); text-decoration:none; font-weight:500; }
+.site-header nav a[aria-current="page"] { text-decoration:underline; }
+main { max-width:70ch; margin:0 auto; padding:3rem 1.25rem; }
+.site-footer { display:flex; flex-wrap:wrap; gap:1rem; justify-content:space-between; padding:1.5rem 4vw; background:var(--ink); color:#D9D6CF; font-size:.9rem; }
+.site-footer a { color:#fff; }
