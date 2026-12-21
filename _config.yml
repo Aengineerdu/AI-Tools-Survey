@@ -1,6 +1,6 @@
 title: AI Tools Survey
 description: A survey of AI tools and practical advice for using them professionally.
-baseurl: "/ai-tools-survey"
+baseurl: "/AI-Tools-Survey"
 url: "https://aengineerdu.github.io"
 markdown: kramdown
 exclude: [README.md]

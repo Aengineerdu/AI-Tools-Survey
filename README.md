@@ -1,6 +1,6 @@
 # AI Tools Survey
 
-Source for the AI Tools Survey website, a Jekyll site published with GitHub Pages at https://aengineerdu.github.io/ai-tools-survey/.
+Source for the AI Tools Survey website, a Jekyll site published with GitHub Pages at https://aengineerdu.github.io/AI-Tools-Survey/.
 
 - Pages are Markdown files in the repository root.
 - The shared header, navigation and footer are in `_layouts/`, `_includes/` and `_data/navigation.yml`.
