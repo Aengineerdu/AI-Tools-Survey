@@ -10,7 +10,7 @@ The Gemini Notebook (Google's new name for NotebookLM) answers questions using o
 
 <p class="buttons"><a class="btn btn-primary" href="{{ site.notebook_url }}" target="_blank" rel="noopener">Open the notebook</a></p>
 
-Free. Google asks you to sign in with any Google account (Gmail or other) to open it.
+Free. Google asks you to sign in with any Google account (Gmail or other) to open it. New to Gemini Notebook? Google explains it in [NotebookLM is now Gemini Notebook](https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/).
 
 **About the tool list.** It's a limited selection, drawn from Jim Mitchell's own knowledge and a survey of AI tools carried out with Claude. It isn't a complete market survey, and we'll add to it and update it over time.
 
