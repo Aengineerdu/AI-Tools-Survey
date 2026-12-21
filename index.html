@@ -13,7 +13,7 @@ last_verified: December 2026
       <a class="btn btn-primary" href="{{ '/tools/' | relative_url }}">Browse the tools</a>
       <a class="btn btn-secondary" href="{{ site.notebook_url }}" target="_blank" rel="noopener">Ask the notebook</a>
     </div>
-    <p class="fine">The notebook is free. Google asks you to sign in with any Google account (Gmail or other) to open it. It starts by asking whether you're a Drexel student or nonprofit staff. <a href="https://support.google.com/gemininotebook/answer/16164461?hl=en" target="_blank" rel="noopener">What is a Gemini Notebook?</a></p>
+    <p class="fine">The notebook is free. Google asks you to sign in with any Google account (Gmail or other) to open it. Start by telling it whether you're a Drexel student or nonprofit staff. <a href="https://support.google.com/gemininotebook/answer/16164461?hl=en" target="_blank" rel="noopener">What is a Gemini Notebook?</a></p>
   </div>
   <aside class="note-card">
     <p>Tools change month to month</p>
@@ -51,19 +51,18 @@ last_verified: December 2026
   <section class="panel">
     <h2>Tools by category</h2>
     <ul class="chips">
-      <li><a href="{{ '/tools/' | relative_url }}">Writing</a></li>
-      <li><a href="{{ '/tools/' | relative_url }}">Presentation</a></li>
-      <li><a href="{{ '/tools/' | relative_url }}">Calculation</a></li>
-      <li><a href="{{ '/tools/' | relative_url }}">Simulation</a></li>
-      <li><a href="{{ '/tools/' | relative_url }}">Drafting</a></li>
-      <li><a href="{{ '/tools/' | relative_url }}">Project management</a></li>
-      <li><a href="{{ '/tools/' | relative_url }}">Teamwork</a></li>
-      <li><a href="{{ '/tools/' | relative_url }}">Administrative</a></li>
+      {% for c in site.data.categories %}<li><a href="{{ '/tools/' | relative_url }}#{{ c.id }}">{{ c.title }}</a></li>
+      {% endfor %}
     </ul>
   </section>
   <section class="callout">
     <h2>Drexel CAEE students</h2>
-    <p>Use Drexel-provided tools first. Keep personal and Drexel proprietary data out of everything else. Disclose your AI use.</p>
+    <p>Check your course's AI rule, then use Drexel-provided tools first. Keep personal and Drexel proprietary data out of everything else. Disclose your AI use.</p>
     <a href="{{ '/drexel-students/' | relative_url }}">Student guide →</a>
+  </section>
+  <section class="callout callout-light">
+    <h2>Small nonprofits</h2>
+    <p>Start with a free general assistant. In the tool sheet, “Fits” marks tools a five-person team can use for under $1,500 a year. Check privacy settings before using donor or client data.</p>
+    <a href="{{ '/tools/' | relative_url }}#useful-filters">Find tools that fit →</a>
   </section>
 </div>

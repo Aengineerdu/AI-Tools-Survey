@@ -6,7 +6,7 @@ last_verified: December 2026
 
 # Ask the Gemini Notebook
 
-The Gemini Notebook (Google's new name for NotebookLM) is a practical guide to AI tools for professional work. It answers only from the sources loaded into it, chiefly the AI Tools Survey tool sheet and this website, and it cites the source for every tool, price or licence claim.
+The Gemini Notebook (Google's new name for NotebookLM) is a practical guide to AI tools for professional work. It answers only from the sources loaded into it, chiefly the AI Tools and Use tool sheet, this website and Drexel’s AI pages, and it cites the source for every tool, price or licence claim.
 
 <p class="buttons"><a class="btn btn-primary" href="{{ site.notebook_url }}" target="_blank" rel="noopener">Open the notebook</a></p>
 
@@ -16,12 +16,12 @@ Free. Google asks you to sign in with any Google account (Gmail or other) to ope
 
 ## Getting started: tell it who you are
 
-When you open the notebook, it first asks how you would describe yourself, so it can tailor its answers:
+Start by saying which of these describes you, so it can tailor its answers:
 
 - **Drexel CAEE senior design student or advisor**, or
 - **Staff of a small nonprofit** (fewer than 10 people).
 
-The easiest way to answer is to **click one of the suggested-question boxes at the bottom of the notebook page**. You can also type your answer. The notebook remembers it for the rest of your session, so you only answer once.
+Type it in your first message, or click a suggested-question box at the bottom of the notebook page if one fits. If you don’t say, the notebook may ask. It uses your answer for the rest of the session.
 
 If it's not clear from your question, it may also ask your discipline and your budget.
 

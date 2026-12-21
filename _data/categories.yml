@@ -1,0 +1,15 @@
+# Tool names by category, copied from the tool sheet. Update at each quarterly refresh.
+- {id: general, title: General assistant, tools: "ChatGPT Edu (Drexel), ChatGPT, Claude, Gemini, Grok, Microsoft Copilot Chat, Mistral Le Chat, Perplexity, Perplexity Comet"}
+- {id: writing, title: Writing, tools: "Superhuman (includes Grammarly), Wispr Flow"}
+- {id: presentation, title: Presentation, tools: "Canva, Gamma, Napkin AI"}
+- {id: research, title: Research and literature, tools: "Adobe Acrobat AI Assistant and PDF Spaces, Consensus, Elicit, Gemini Notebook, ResearchRabbit, SciSpace, Scite"}
+- {id: data, title: Data analysis, tools: "ArcGIS AI Assistants, Julius AI, Microsoft Power BI Pro (Copilot)"}
+- {id: images, title: Images and design, tools: "Adobe Firefly and Express Premium, Chaos Veras, Google Flow, Midjourney"}
+- {id: calculation, title: Calculation, tools: "SkyCiv (structural), Autodesk InfoWater Pro (water), PTV Visum (traffic), cove.tool (HVAC), ETAP (electrical power), GitHub Copilot, MATLAB Copilot, Wolfram"}
+- {id: simulation, title: Simulation, tools: "Ansys Engineering Copilot, Autodesk Forma, COMSOL"}
+- {id: drafting, title: Drafting, tools: "AutoCAD, Autodesk Civil 3D, Autodesk Revit, Bentley OpenRoads Designer, Bentley OpenSite+, Bluebeam Max, TestFit"}
+- {id: project-management, title: Project management, tools: "Asana, Bentley SYNCHRO+"}
+- {id: teamwork, title: Teamwork, tools: "Fireflies.ai, Granola, Miro, Notion AI, Otter.ai, Zoom AI Companion"}
+- {id: administrative, title: Administrative, tools: "Goblin Tools, Make, Microsoft 365 Copilot, Microsoft Copilot Studio, Zapier"}
+- {id: fundraising, title: Fundraising and grants, tools: "Candid Search, Grantable, Instrumentl"}
+- {id: communications, title: Communications and social media, tools: "Buffer, Descript, ElevenLabs"}

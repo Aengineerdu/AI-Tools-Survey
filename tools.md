@@ -14,6 +14,17 @@ Anyone with the link can view the sheet; you don't need to sign in. Prices and p
 
 This is a limited selection, drawn from Jim Mitchell's knowledge and a survey of AI tools carried out with Claude. We'll add to it and update it over time.
 
+## Tool names by category
+
+These are the names in the sheet as of December 2026. Each tool appears once, under its main use. Open the sheet for prices, Drexel availability and data rules.
+
+{% for c in site.data.categories %}
+### {{ c.title }}
+{: #{{ c.id }}}
+
+{{ c.tools }}
+{% endfor %}
+
 ## Find what you need with filters
 
 Sixty-five rows is too many to scroll. Use the filter buttons in the header row to show only the tools that fit you.
@@ -22,28 +33,30 @@ Sixty-five rows is too many to scroll. Use the filter buttons in the header row 
 2. Click the small **filter icon** (three stacked lines) at the right of a column heading, for example **Audience**.
 3. Choose **Filter by values**, click **Clear**, then tick only the values you want, such as *Nonprofit* and *Both*. Click **OK**.
 4. Add filters on other columns to narrow further. Each one works on top of the others.
-5. To search inside a column that holds lists, such as **Also useful for** or **Disciplines**, choose **Filter by condition › Text contains** and type a word, such as *Structural* or *grants*.
+5. To search inside a column that holds lists, such as **Also useful for** or **Disciplines**, choose **Filter by condition › Text contains** and type a word, such as *Structural*.
 
 You only have view access, so Google Sheets gives you a **temporary filter view** that only you see. Your filters don't change the sheet for anyone else, and they disappear when you close it.
 
-**Useful combinations**
+### Useful filters
+{: #useful-filters}
 
 | You are | Filter these columns |
 |---|---|
-| A CAEE student looking for free tools | Audience: Student or Both · Free tier: Y |
-| A student working with Drexel data | OK for Drexel data: Y |
-| A structural engineering team | Category or Also useful for: text contains *Structural* |
-| A nonprofit on a tight budget | Audience: Nonprofit or Both · Very small team fit: Fits |
+| A CAEE student looking for free tools | Student cost per year: text contains *$0* |
+| A student working with Drexel data | OK for Drexel data: text starts with *Y*. Then read the risk level shown in the cell |
+| A structural engineering team | Disciplines: text contains *Structural* |
+| A nonprofit on a tight budget | Audience: Nonprofit or Both · Very small team fit: text contains *Fits* |
+{: tabindex="0"}
 
-The first three columns stay in place as you scroll right, so you always know which tool you're looking at.
+The **Tool name** column stays in place as you scroll right, so you always know which tool you're looking at.
 
 ## What each column tells you
 
 | Column | What it contains | Why it's there |
 |---|---|---|
+| Tool name | The product, and the AI feature where it's part of larger software | So you know exactly what to look for |
 | Category | The tool's main use, such as General assistant, Writing, Calculation (Structural) or Fundraising and grants | Your first filter: start with the kind of job you need done |
 | Also useful for | Other categories where the tool helps | Many tools do several jobs. Search here so you don't miss one filed under another category |
-| Tool name | The product, and the AI feature where it's part of larger software | So you know exactly what to look for |
 | Audience | Student, Nonprofit or Both | Filters out tools meant for the other group |
 | Latest model | The AI model the tool runs on, where published | Newer models usually give better answers; useful when comparing assistants |
 | Primary purpose | One line on what the tool is for | A quick check before you read further |
@@ -58,5 +71,6 @@ The first three columns stay in place as you scroll right, so you always know wh
 | Link to full information | The vendor's or Drexel's page | Go to the source to confirm prices and features |
 | Sources and notes | The pages consulted for the row | So you can check where each figure came from |
 | Last verified | The date the row was last checked | Tells you how current the row is |
+{: tabindex="0"}
 
 Cells marked **[DATA MISSING]** and highlighted yellow couldn't be verified from a source. We leave them blank rather than guess. The sheet's **About** tab has the full column guide, and the **Change log** tab records what changed and when.

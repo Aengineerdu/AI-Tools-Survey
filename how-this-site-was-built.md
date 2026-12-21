@@ -12,9 +12,10 @@ last_verified: December 2026
 
 | Tool | Used for | Checked by |
 | --- | --- | --- |
-| Claude (Opus 5.5, in a Claude project) | Site code and layout; page drafts; three design options to choose from; the tool sheet’s first draft and research | Jim, page by page and row by row |
+| Claude (Opus 5.5 and 5.6, in a Claude project) | Site code and layout; page drafts; three design options to choose from; the tool sheet’s first draft and research | Jim, who read every page, scanned every row of the tool sheet and spot-checked entries |
 | Gemini Notebook | Answering questions from the tool sheet and this site. Jim supplied the Google Sheet with tools in it. | Jim, by testing questions |
 | GitHub Pages | Hosting the site | Not AI |
+{: tabindex="0"}
 
 ## Who did what
 
@@ -27,6 +28,7 @@ last_verified: December 2026
 | Decided which tools to include | Researched the tools, prices and Drexel licences; marked unverified facts [DATA MISSING] instead of guessing |
 | Built the Gemini Notebook and wrote its instructions | Wrote the Notebook and Tools pages to match |
 | Reviewed every page before it went live | Drafted every page for review |
+{: tabindex="0"}
 
 ## How it works
 
