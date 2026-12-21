@@ -45,10 +45,13 @@ main.wide { max-width:1200px; margin:0 auto; padding:3.5rem 5vw 4rem; }
 .btn { display:inline-block; padding:.8rem 1.4rem; border-radius:12px; font-weight:700; text-decoration:none; min-height:44px; }
 .btn-primary { background:var(--tomato); color:#fff; } .btn-primary:hover { background:#A8401F; color:#fff; }
 .btn-secondary { background:#fff; border:2px solid var(--teal); color:var(--teal); }
-.habits { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1.25rem; }
+.habits { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:1.25rem; }
+h3.group { font-family:var(--sans); font-size:.85rem; letter-spacing:.06em; text-transform:uppercase; margin:1.75rem 0 .75rem; color:var(--muted); }
 .habit { border-radius:var(--radius); padding:1.5rem; }
 .habit .num { font-family:var(--serif); font-weight:700; font-size:2.1rem; margin:0 0 .25rem; line-height:1; }
 .habit p { margin:0; font-size:.95rem; color:#3E3D39; }
+.good { background:var(--teal-tint); } .good .num { color:var(--teal); }
+.resp { background:var(--tomato-tint); } .resp .num { color:var(--tomato-text); }
 .h1c { background:var(--teal-tint); } .h1c .num { color:var(--teal); }
 .h2c { background:var(--tomato-tint); } .h2c .num { color:var(--tomato-text); }
 .h3c { background:var(--gold-tint); } .h3c .num { color:var(--gold-text); }
@@ -66,6 +69,4 @@ main.wide { max-width:1200px; margin:0 auto; padding:3.5rem 5vw 4rem; }
 @media (max-width: 900px) {
   .hero-text, .note-card, .panel, .callout { grid-column:1 / -1; }
   .note-card { transform:none; }
-  .habits { grid-template-columns:repeat(2, minmax(0,1fr)); }
 }
-@media (max-width: 520px) { .habits { grid-template-columns:1fr; } }
