@@ -10,7 +10,9 @@
   --radius:16px;
 }
 * { box-sizing:border-box; }
-body { margin:0; font-family:var(--sans); font-size:1.0625rem; line-height:1.6; color:var(--ink); background:var(--paper); }
+body { margin:0; font-family:var(--sans); font-size:1.0625rem; line-height:1.6; color:var(--ink); background-color:var(--paper);
+  background-image:linear-gradient(rgba(243,239,232,.80), rgba(243,239,232,.80)), url("../img/clouds-bg.jpg");
+  background-size:cover; background-position:center; background-attachment:fixed; }
 a { color:var(--teal); } a:hover { color:var(--teal-dark); }
 h1, h2, h3 { font-family:var(--serif); line-height:1.15; }
 h1 { font-size:clamp(2.2rem, 5vw, 3.9rem); margin:0 0 1.25rem; }
