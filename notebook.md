@@ -10,7 +10,9 @@ The Gemini Notebook (Google's new name for NotebookLM) answers questions using o
 
 <p class="buttons"><a class="btn btn-primary" href="{{ site.notebook_url }}" target="_blank" rel="noopener">Open the notebook</a></p>
 
-It's free, but you need to sign in with a Google account. Your personal account works; you don't need a Drexel one.
+Free. Google asks you to sign in with any Google account (Gmail or other) to open it.
+
+**About the tool list.** It's a limited selection, drawn from Jim Mitchell's own knowledge and a survey of AI tools carried out with Claude. It isn't a complete market survey, and we'll add to it and update it over time.
 
 **Notebook sources last refreshed:** {{ site.notebook_refreshed }}
 

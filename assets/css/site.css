@@ -43,6 +43,8 @@ main.wide { max-width:1200px; margin:0 auto; padding:3.5rem 5vw 4rem; }
 .note-card { grid-column:span 5; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:1.75rem; border-top:6px solid var(--gold); box-shadow:0 4px 14px rgba(31,30,28,.06); }
 .note-card p:first-child { font-family:var(--serif); font-weight:700; font-size:1.35rem; margin:0 0 .5rem; }
 .note-card p { margin:0; color:var(--muted); }
+.note-card p + p { margin-top:.75rem; }
+.fine { font-size:.9rem; color:var(--muted); margin:.9rem 0 0; }
 .buttons { display:flex; flex-wrap:wrap; gap:.9rem; margin-top:1.75rem; }
 .btn { display:inline-block; padding:.8rem 1.4rem; border-radius:12px; font-weight:700; text-decoration:none; min-height:44px; }
 .btn-primary { background:var(--tomato); color:#fff; } .btn-primary:hover { background:#A8401F; color:#fff; }
