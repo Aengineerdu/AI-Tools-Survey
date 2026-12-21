@@ -32,14 +32,14 @@ Drexel provides these AI tools to students. The last column shows the most sensi
 [Drexel sorts data into three levels](https://drexel.edu/provost/ai/tools/data-classifications):
 
 - **Low Risk:** publicly available information.
-- **Moderate Risk:** individually identifiable, confidential or proprietary data, often covered by a contract. Treat sponsor and client files as at least this level.
+- **Moderate Risk:** individually identifiable, confidential or proprietary data, often covered by a contract.
 - **High Risk:** sensitive data, such as health information, usually governed by law.
 
 What that means for your project:
 
 - **Public tools** such as Gemini, Claude.ai, the free ChatGPT and Perplexity: Drexel allows **Low Risk data only**, and your inputs might be used to train the model, which is a possible privacy or IP violation.
 - **Never put** personal information, sponsor or client documents, or Drexel proprietary information into a tool that isn’t approved for it.
-- **Sponsor or client files:** get their permission, then use Microsoft Copilot Chat signed in with your Drexel account.
+- **Sponsor or client files:** this site suggests treating them as Moderate Risk or higher. Get the owner’s permission, then use Microsoft Copilot Chat signed in with your Drexel account.
 - **Not sure?** Ask your advisor before you upload.
 
 Policies: [Drexel AI policies](https://drexel.edu/provost/ai/pedagogy-guidance/policies) and the [student AI guidance](https://drexel.edu/provost/ai/pedagogy-guidance/students).
