@@ -33,7 +33,7 @@ main.prose { max-width:72ch; margin:0 auto; padding:3.5rem 1.25rem 4rem; }
 main.wide { max-width:1200px; margin:0 auto; padding:3.5rem 5vw 4rem; }
 .eyebrow { margin:0 0 .75rem; font-weight:700; font-size:.85rem; letter-spacing:.06em; text-transform:uppercase; color:var(--tomato-text); }
 .lead { font-size:1.2rem; color:var(--muted); }
-.mark { background:linear-gradient(transparent 58%, var(--gold) 58%); }
+.mark { text-decoration:underline; text-decoration-color:var(--gold); text-decoration-thickness:6px; text-underline-offset:8px; text-decoration-skip-ink:none; }
 
 /* Home */
 .hero { display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); gap:2rem; align-items:start; }
