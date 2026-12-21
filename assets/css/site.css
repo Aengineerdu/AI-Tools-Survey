@@ -90,3 +90,4 @@ main th, main td { text-align:left; vertical-align:top; padding:.6rem .8rem; bor
 main th { background:var(--teal-tint); color:var(--teal-dark); font-weight:700; }
 main tr:last-child td { border-bottom:0; }
 main.prose { max-width:80ch; }
+main.prose .lead { font-size:1.15rem; }
