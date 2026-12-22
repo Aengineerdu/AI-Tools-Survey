@@ -31,7 +31,7 @@ These are the names in the sheet as of December 2026. Each tool is listed under 
 
 ## Find what you need with filters
 
-Seventy-nine rows is too many to scroll. Use the filter buttons in the header row to show only the tools that fit you.
+The full list is too long to scroll. It’s in alphabetical order by tool name. Use the filter buttons in the header row to show only the tools that fit you.
 
 1. Open the **Tools** tab.
 2. Click the small **filter icon** (three stacked lines) at the right of a column heading, for example **Audience**.
