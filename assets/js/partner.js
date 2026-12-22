@@ -4,9 +4,6 @@
   "use strict";
   var P = window.PARTNER, T = P.tools;
 
-  /* ---------- Virtual tools ---------- */
-  T.second = { name: "A second assistant, for cross-checks", cost: { s: 0, f: 0, n: 0, p: 0 }, level: "L", why: "Ask a different assistant the same question when the answer matters. If they disagree, you know where to look." };
-
   /* ---------- Rules ---------- */
   var OWNED = {
     chatgpt: ["chatgpt", "chatgptDR", "codex"],
@@ -14,6 +11,11 @@
     gemini: ["gemini", "notebook", "geminiDR", "canvas", "banana"],
     copilot: ["copilotWork", "m365", "powerbi"]
   };
+
+  /* The same product under another name: once one is ranked, its general assistant adds nothing. */
+  var FAMILY = { eduDR: "chatgptEdu", eduBuild: "chatgptEdu", chatgptDR: "chatgpt", codex: "chatgpt", claudeResearch: "claude", artifacts: "claude", geminiDR: "gemini", canvas: "gemini", banana: "gemini" };
+  var GENERAL = ["chatgptEdu", "copilotDrexel", "copilotWork", "anyAssistant", "chatgpt", "claude", "gemini", "eduBuild"];
+  var RANKS = 3;
 
   function isDrexel(a) { return a.who === "s" || a.who === "f"; }
   function has(a, id) { return (a.have || []).indexOf(id) >= 0; }
@@ -31,7 +33,7 @@
     if (token === "GA2") {
       if (drexel) return "copilotDrexel";
       if (conf) return null;
-      return mine[1] || (mine[0] && has(a, "copilot") ? "copilotWork" : "second");
+      return mine[1] || (mine[0] && has(a, "copilot") ? "copilotWork" : null);
     }
     if (token === "DR") {
       if (drexel) return "eduDR";
@@ -47,31 +49,32 @@
     return parts[0];
   }
 
-  function costOf(id, a) { var c = T[id].cost[a.who]; return c === undefined ? "x" : c; }
+  function costOf(id, a) { var c = T[id].cost[a.who === "h" ? "p" : a.who]; return c === undefined ? "x" : c; }
   function dataOK(id, a) {
     if (a.data !== "conf") return true;
     return isDrexel(a) ? /^[HM]$/.test(T[id].level || "") : !!T[id].work;
   }
   function budgetOK(id, a) { var c = costOf(id, a); return c === "?" ? a.budget > 0 : c <= a.budget; }
 
-  function original(a) {
+  function candidates(a) {
     var t = task(a), d = detail(a), src = d || t, noGA = t.noGA || src.noGA;
-    var tokens = src.list.concat(noGA ? [] : ["GA", "GA2"]);
+    var tokens = src.list.concat(noGA ? [] : ["GA"]);
     var ids = [];
     tokens.forEach(function (k) {
       var id = resolve(k, a);
       if (id && ids.indexOf(id) < 0 && costOf(id, a) !== "x") ids.push(id);
     });
-    if (isDrexel(a) && a.task === "build") ids = ids.filter(function (id) { return id !== "chatgptEdu"; });
-    return ids;
+    return ids.filter(function (id) {
+      return !ids.some(function (x) { return x !== id && (FAMILY[x] === id || (id === "anyAssistant" && FAMILY[x] === "gemini")); });
+    });
   }
 
   function shortlist(a) {
-    var t = task(a), src = detail(a) || t, ids = original(a);
+    var t = task(a), src = detail(a) || t, ids = candidates(a);
     function lift(test) { ids = ids.filter(test).concat(ids.filter(function (id) { return !test(id); })); }
     if (isDrexel(a)) {
       if (!t.engineering) lift(function (id) { return T[id].provided === true; });
-    } else if (!t.engineering && src.id !== "papers") {
+    } else if (!t.engineering && !src.specialist) {
       var mine = [];
       Object.keys(OWNED).forEach(function (k) { if (has(a, k)) mine = mine.concat(OWNED[k]); });
       lift(function (id) { return mine.indexOf(id) >= 0; });
@@ -82,19 +85,46 @@
   function decide(a) {
     if (a.allowed === "no") return { type: "none", code: "allowed", head: "Skip AI for this one", why: "The rules for this work don't allow it. Using it anyway puts your work and your standing at risk." };
     if (a.allowed === "ask") return { type: "none", code: "ask", head: "Ask first, then come back", why: "Drexel's policy says that when an instructor's guidance is unclear or missing, AI tools aren't permitted, apart from a few exceptions. Ask your instructor before you start." };
-    if (a.learn === "yes") return { type: "none", code: "learn", head: "Do this one yourself", why: "Learning the skill is the point, and AI would do the part you need to practise. Afterward, an assistant can quiz you or critique your finished work, if your rules allow it." };
+    if (a.learn === "yes" && a.who === "s") return { type: "none", code: "learn", head: "Do this one yourself", why: "Learning the skill is the point, and AI would do the part you need to practice. Afterward, an assistant can quiz you or critique your finished work, if your rules allow it." };
     if (a.check === "slow") return { type: "none", code: "slow", head: "Skip AI for this one", why: "If checking takes as long as doing the work, AI saves you nothing and adds a chance of error." };
     if (a.check === "cannot") return { type: "none", code: "cannot", head: "Not until someone can check it", why: "AI makes confident mistakes. If nobody can tell whether the answer is right, you can't safely use it. Find a person who can check it first." };
     if (a.data === "blocked") return { type: "none", code: "data", head: "Keep this information out of AI", why: "It's confidential or personal, and you don't have clear permission to share it. That holds for any AI tool." };
     var t = task(a), d = detail(a), all = shortlist(a);
-    var src = d || t, GENERAL = ["copilotDrexel", "copilotWork"];
+    var src = d || t;
     var safe = t.engineering && a.data === "conf" ? [] : all.filter(function (id) { return dataOK(id, a) && !(a.data === "conf" && src.special && GENERAL.indexOf(id) >= 0); });
     if (!safe.length) return { type: "none", code: "fit", head: "No AI tool here fits this information", why: "None of the tools we list for this job is cleared for confidential information. Keep the confidential version out of AI." };
     var fit = safe.filter(function (id) { return budgetOK(id, a); });
     if (!fit.length) return { type: "none", code: "budget", head: "Nothing we list fits that budget", why: "The closest match is " + T[safe[0]].name + ", which costs more than you chose or has no price we could confirm. Doing it without a new AI tool may be the better value." };
-    /* The pick follows the reader's own accounts and Drexel's tools; the runner-up follows the plain order, so a specialist still shows. */
-    var rest = original(a).filter(function (id) { return id !== fit[0] && fit.indexOf(id) >= 0; });
-    return { type: "pick", pick: fit[0], second: rest[0] || null, also: rest.slice(1, 4), gap: d && d.gap };
+    var picks = fit.slice(0, RANKS);
+    return { type: "pick", picks: picks, why: picks.map(function (id, i) { return reason(picks, i, a); }), gap: d && d.gap };
+  }
+
+  /* ---------- Why each tool sits where it does ---------- */
+  var ORDINAL = ["first", "second", "third"];
+  function owned(id, a) { return !isDrexel(a) && Object.keys(OWNED).some(function (k) { return has(a, k) && OWNED[k].indexOf(id) >= 0; }); }
+  function given(id, a) { var p = T[id].provided; return isDrexel(a) && (p === true || (p === "f" && a.who === "f")); }
+  function general(id) { return GENERAL.indexOf(id) >= 0; }
+  function join(x) { return x.length < 2 ? x.join("") : x.slice(0, -1).join(", ") + " and " + x[x.length - 1]; }
+  function sentence(x) { return x.charAt(0).toUpperCase() + x.slice(1) + "."; }
+
+  function reason(picks, i, a) {
+    var id = picks[i], out = [], c = costOf(id, a);
+    if (i === 0) {
+      if (given(id, a)) out.push("Drexel provides it"); else if (owned(id, a)) out.push("you already use it");
+      out.push(general(id) ? "it can do this without a separate tool" : "it's made for this kind of job");
+      if (c === 0 && !given(id, a)) out.push("it has a free option");
+      return sentence(join(out) + (c === "?" ? ", but we couldn't confirm its price" : ""));
+    }
+    var up = picks[i - 1], u = costOf(up, a);
+    if (given(up, a) && !given(id, a)) out.push("Drexel doesn't provide it");
+    if (owned(up, a) && !owned(id, a)) out.push("it would be new to you");
+    if (!general(up) && general(id)) out.push("it's a general assistant rather than a specialist");
+    if (c === "?" && u !== "?") out.push("we couldn't confirm its price");
+    if (c !== "?" && u !== "?" && c > u) out.push("it costs more");
+    if (a.data === "conf" && T[up].level === "H" && T[id].level === "M") out.push("Drexel allows less sensitive data in it");
+    var edge = P.instead[id];
+    if (!out.length) out.push(P.lower[id]);
+    return sentence(join(out) + (owned(id, a) && !owned(up, a) ? ", though you already use it" : "")) + " Choose it instead if " + edge + ".";
   }
 
   function costLabel(id, a) {
@@ -110,21 +140,24 @@
   }
 
   function cautions(a, r) {
-    var out = [], t = task(a), id = r.pick, lv = T[id].level;
-    if (T[id].care) out.push(T[id].care);
+    var out = [], t = task(a), id = r.picks[0], lv = T[id].level;
+    if (a.learn === "yes") out.push("Do a first version yourself, then use the tool. Compare the two, and redo yours where the tool's is better.");
+    r.picks.forEach(function (x, i) { if (T[x].care) out.push(r.picks.length > 1 ? T[x].name.replace(/ \(.*/, "") + ": " + T[x].care : T[x].care); });
     if (r.gap) out.push(r.gap);
     if (isDrexel(a)) {
-      if (lv === "N") out.push("Drexel hasn't approved this tool. Keep personal and Drexel information out of it.");
-      if (lv === "L") out.push("Drexel limits this tool to Low Risk information. Leave out anything personal, confidential or proprietary.");
-      if (lv === "S") out.push("Drexel hasn't reviewed this software's AI feature. Keep personal, sponsor and client information out of the assistant.");
-      if (lv === "U") out.push("Drexel hasn't stated a data level for this tool. Keep sponsor, client and personal information out of it.");
+      if (lv === "N") out.push("Drexel hasn't approved the first choice. Keep personal and Drexel information out of it.");
+      if (lv === "L") out.push("Drexel limits the first choice to Low Risk information. Leave out anything personal, confidential or proprietary.");
+      if (lv === "S") out.push("Drexel hasn't reviewed the AI feature in the first choice. Keep personal, sponsor and client information out of the assistant.");
+      if (lv === "U") out.push("Drexel hasn't stated a data level for the first choice. Keep sponsor, client and personal information out of it.");
     } else if (a.data === "conf") out.push("Permission covers the tool as well as the task. Confirm that your organization has approved this one, and ask your privacy lead before using health, donor or student records.");
-    else out.push("Leave out names, client details and anything confidential.");
+    else out.push(a.who === "h" ? "Leave out names, addresses and anything private." : "Leave out names, client details and anything confidential.");
+    if (a.who === "h") out.push("If a tool comes from your employer or school, check that personal use is allowed.");
     if (a.allowed === "unsure") out.push("Ask whoever is responsible for this work whether AI is allowed, before you start.");
     if (a.learn === "both") out.push("Try it yourself first, then compare. You'll learn more, and you'll spot mistakes.");
     if (a.check === "other") out.push("Agree now who will check the result, and give them time to do it.");
-    if (t.engineering && ["chatgptEdu", "anyAssistant", "chatgpt", "claude", "gemini", "copilotWork"].indexOf(id) >= 0) out.push("Use a general assistant to explain or question the method. Don't take the final number from it.");
+    if (t.engineering && general(id)) out.push("Use a general assistant to explain or question the method. Don't take the final number from it.");
     if (t.engineering || t.checkMath) out.push("Check every number by hand, by an order-of-magnitude estimate or by a second method. Responsible charge stays with a person.");
+    if (a.who === "h" && t.engineering) out.push("Before you build, have the structure and any permit checked by someone qualified.");
     if (a.who === "s") out.push("Write down which tool you used, what for, and who checked it. You'll need that for your report.");
     return out;
   }
@@ -132,13 +165,15 @@
   /* ---------- Questions ---------- */
   function questions(a) {
     var student = a.who === "s", t = task(a), q = [];
-    q.push({ id: "who", text: "Which describes you best?", options: [["s", "Drexel student"], ["f", "Drexel faculty or staff"], ["n", "Small nonprofit"], ["p", "Another professional"]] });
-    q.push({ id: "allowed", text: student ? "Does your course allow AI for this work?" : "Are you allowed to use AI for this work?",
+    q.push({ id: "who", text: "Which describes you best?", hint: "For a home or hobby project, choose personal, even if you work or study at Drexel.",
+      options: [["s", "Drexel student"], ["f", "Drexel faculty or staff"], ["n", "Small nonprofit"], ["p", "Another professional"], ["h", "Working on a personal project"]] });
+    if (a.who !== "h") q.push({ id: "allowed", text: student ? "Does your course allow AI for this work?" : "Are you allowed to use AI for this work?",
       hint: student ? "Your syllabus or instructor decides." : "Think of your employer, client and funder.",
       options: student ? [["yes", "Yes"], ["ask", "I'm not sure"], ["no", "No"]] : [["yes", "Yes, or it's my call"], ["unsure", "I'm not sure"], ["no", "No"]] });
     q.push({ id: "task", text: "What do you want to do?", grid: true, options: P.tasks.filter(function (x) { return !x.only || x.only.indexOf(a.who) >= 0; }).map(function (x) { return [x.id, x.label]; }) });
     if (t && t.details) q.push({ id: "detail", text: t.ask, grid: t.details.length > 4, options: t.details.map(function (d) { return [d.id, d.label]; }) });
-    q.push({ id: "learn", text: "Is learning to do this yourself part of the point?", options: [["no", "No, I need the result"], ["both", "Some of each"], ["yes", "Yes, learning is the point"]] });
+    q.push({ id: "learn", text: "Is learning to do this yourself part of the point?", hint: student ? "If your course is teaching this skill, choose the last one." : null,
+      options: [["no", "No, I need the result"], ["both", "Some of each"], ["yes", student ? "Yes, it's the skill I'm being taught" : "Yes, I mostly want to learn it"]] });
     q.push({ id: "check", text: "Could you tell if the answer was wrong?", options: [["fast", "Yes, and checking is quicker than doing it"], ["other", "Someone I know could check it"], ["slow", "Yes, but checking takes as long as doing it"], ["cannot", "No"]] });
     q.push({ id: "data", text: "What information would you give it?", options: [["pub", "Public information only"], ["own", "My own ordinary work, nothing confidential"], ["conf", "Confidential, and I have permission to use it with an approved tool"], ["blocked", "Confidential or personal, without clear permission"]] });
     q.push({ id: "budget", text: "What could you spend on a tool?", options: [[0, "Nothing: free only"], [1, "Up to about $20 a month per person"], [2, "More, if it's worth it"]] });
@@ -146,7 +181,7 @@
       options: [["chatgpt", "ChatGPT"], ["claude", "Claude"], ["gemini", "Gemini or Google Workspace"], ["copilot", "Copilot or Microsoft 365"]] });
     return q;
   }
-  var SHORT = { who: "You", allowed: "AI allowed", task: "Task", detail: "Detail", learn: "Learning is the point", check: "Can check the result", data: "Information", budget: "Budget", have: "Already use" };
+  var SHORT = { who: "You", allowed: "AI allowed", task: "Task", detail: "Detail", learn: "Learning to do it myself", check: "Can check the result", data: "Information", budget: "Budget", have: "Already use" };
 
   function answerText(q, a) {
     if (q.multi) { var h = a.have || []; return h.length ? q.options.filter(function (o) { return h.indexOf(o[0]) >= 0; }).map(function (o) { return o[1]; }).join(", ") : "None of these"; }
@@ -161,18 +196,18 @@
     answered(a).forEach(function (q) { L.push("- " + SHORT[q.id] + ": " + answerText(q, a)); });
     L.push("- The task in my own words: [add a sentence or two here, with no names or confidential details]", "", "WHAT THE PARTNER SUGGESTED");
     if (r.type === "pick") {
-      L.push("- First choice: " + T[r.pick].name + " (" + costLabel(r.pick, a).toLowerCase() + "). " + T[r.pick].why);
-      if (r.second) L.push("- Runner-up: " + T[r.second].name + " (" + costLabel(r.second, a).toLowerCase() + "). " + T[r.second].why);
-      if (r.also.length) L.push("- Also possible: " + r.also.map(function (id) { return T[id].name; }).join("; "));
+      if (r.picks.length === 1) L.push("(Only one tool on the Partner's list fits my answers.)");
+      r.picks.forEach(function (id, i) { L.push((i + 1) + ". " + T[id].name + " (" + costLabel(id, a).toLowerCase() + "). " + T[id].why + " Why " + ORDINAL[i] + ": " + r.why[i]); });
       L.push("- Cautions: " + cautions(a, r).join(" "));
     } else L.push("- " + r.head + ". " + r.why, "- Without AI: " + task(a).instead);
     L.push("", "WHAT I WANT FROM YOU",
       "1. Interview me first: one round of up to five short questions about anything above that's unclear. Don't ask for names or confidential details.",
       "2. Challenge the suggestion. Say where it's weak for my situation.",
-      "3. Compare two or three options in a table. Include tools that aren't listed here, and include using no AI.",
-      "4. Give a date and a source link for every price, plan and feature. If you can't confirm something, say so.",
-      "5. Recommend one, tell me what would change your mind, and give me a small first test.");
-    if (isDrexel(a)) L.push("6. Put Drexel-provided tools first. Keep personal and Drexel proprietary information out of any other tool.");
+      "3. Compare the best options in a table. Include tools that aren't listed here, and include using no AI.",
+      "4. For each tool, check the vendor's own page for the price, the limits of the free plan, and whether my inputs or results can be used to improve or train the service. Give a source link and date. If you can't confirm something, say so.",
+      "5. If my answers to you change or contradict anything in this brief, point that out and say how it changes the ranking. Don't treat it as a mistake in the brief; I may have changed my mind.",
+      "6. Rank up to three, and say why each one is placed where it is. Commit to one as first; don't offer a tie. Tell me what would change the order, and give me a small first test.");
+    if (isDrexel(a)) L.push("7. Put Drexel-provided tools first. Keep personal and Drexel proprietary information out of any other tool.");
     L.push("", "MORE INFORMATION", "- Tool list and advice: " + urls.site, "- Gemini Notebook that answers from the same sources: " + urls.notebook);
     return L.join("\n");
   }
@@ -204,18 +239,15 @@
     }
   }
 
-  function stopNow() { var r = {}; ["allowed", "learn", "check", "data"].forEach(function (k) { if (a[k] !== undefined) r[k] = a[k]; });
-    return r.allowed === "no" || r.allowed === "ask" || r.learn === "yes" || r.check === "slow" || r.check === "cannot" || r.data === "blocked"; }
-
   function next() {
     var qs = questions(a);
     var open = qs.find(function (q) { return a[q.id] === undefined; });
-    if (stopNow() && a.task !== undefined || a.allowed === "no" || a.allowed === "ask" || !open) return result(true);
+    if (a.allowed === "no" || a.allowed === "ask" || !open) return result(true);
     current = open.id; ask(true);
   }
 
   function choose(q, value) {
-    if (q.id === "who" && a.who !== value) { var keep = a; a = { who: value }; ["learn", "check", "data", "budget", "have"].forEach(function (k) { if (keep[k] !== undefined) a[k] = keep[k]; }); }
+    if (q.id === "who" && a.who !== value) { var keep = a; a = { who: value }; ["check", "data", "budget", "have"].forEach(function (k) { if (keep[k] !== undefined) a[k] = keep[k]; }); }
     if (q.id === "task" && a.task !== value) delete a.detail;
     a[q.id] = value; next();
   }
@@ -242,10 +274,11 @@
     ].filter(Boolean), focus);
   }
 
-  function toolCard(id, label, main) {
+  function toolCard(id, i, r) {
     var t = T[id];
-    return el("section", { class: "tcp-card" + (main ? " tcp-main" : "") }, [
-      el("p", { class: "tcp-label", text: label }), el("h3", { text: t.name }), el("p", { text: t.why }),
+    return el("li", { class: "tcp-card" + (i ? "" : " tcp-main") }, [
+      el("h3", { text: (r.picks.length > 1 ? i + 1 + ". " : "") + t.name }), el("p", { text: t.why }),
+      el("p", {}, [el("strong", { text: r.picks.length > 1 ? "Why it's " + ORDINAL[i] + ": " : "Why this one: " }), r.why[i]]),
       el("p", { class: "tcp-cost", text: costLabel(id, a) }),
       dataLabel(id, a) ? el("p", { class: "tcp-data", text: dataLabel(id, a) }) : null,
       t.url ? link(t.url, "About " + (t.name.length > 34 ? "this tool" : t.name.replace(/ \(.*/, ""))) : null
@@ -255,11 +288,11 @@
   function result(focus) {
     var r = decide(a), t = task(a), nodes = [];
     if (r.type === "pick") {
-      nodes.push(el("p", { class: "tcp-step", text: "Our suggestion" }), el("h2", { tabindex: "-1", text: r.pick === "anyAssistant" ? "Start with one free assistant" : "Start with " + T[r.pick].name }));
-      nodes.push(el("div", { class: "tcp-cards" }, [toolCard(r.pick, "First choice", true), r.second ? toolCard(r.second, "Runner-up") : null]));
-      if (r.also.length) nodes.push(el("p", { class: "tcp-also", text: "Also possible: " + r.also.map(function (id) { return T[id].name; }).join("; ") + "." }));
+      nodes.push(el("p", { class: "tcp-step", text: r.picks.length > 1 ? "Our ranking" : "Our suggestion" }), el("h2", { tabindex: "-1", text: r.picks[0] === "anyAssistant" ? "Start with one free assistant" : "Start with " + T[r.picks[0]].name }));
+      if (r.picks.length === 1) nodes.push(el("p", { class: "tcp-why", text: "It's the only tool on our list that fits your answers." }));
+      nodes.push(el("ol", { class: "tcp-cards" }, r.picks.map(function (id, i) { return toolCard(id, i, r); })));
       nodes.push(el("h3", { text: "Before you start" }), el("ul", { class: "tcp-list" }, cautions(a, r).map(function (c) { return el("li", { text: c }); })));
-      nodes.push(el("p", {}, [el("strong", { text: "First step: " }), "run it on something you've already finished, so you can judge the answer."]));
+      nodes.push(el("p", {}, [el("strong", { text: "First step: " }), "run your first choice on something you've already finished, so you can judge the answer."]));
     } else {
       nodes.push(el("p", { class: "tcp-step", text: "Our suggestion" }), el("h2", { tabindex: "-1", text: r.head }), el("p", { class: "tcp-why", text: r.why }));
       if (r.code === "ask" || r.code === "allowed") {
@@ -279,7 +312,7 @@
       var status = el("span", { role: "status", class: "tcp-status" });
       nodes.push(el("section", { class: "tcp-deeper" }, [
         el("h3", { text: "Take this further in your own AI tool" }),
-        el("p", { text: "This brief sums up your answers and asks an AI assistant to interview you, question our suggestion and look at options we don't list. Copy it, paste it into the assistant you use, and add a sentence about your task." }),
+        el("p", { text: "This brief sums up your answers and asks an AI assistant to interview you, question our ranking and look at options we don't list. Copy it, paste it into the assistant you use, and add a sentence about your task." }),
         el("label", { for: "tcp-brief", class: "tcp-label", text: "Your brief" }), box,
         el("div", { class: "tcp-nav" }, [el("button", { type: "button", class: "btn btn-primary", text: "Copy the brief", onclick: function () {
           function manual() { box.focus(); box.select(); status.textContent = "Selected. Press Ctrl+C, or Cmd+C on a Mac."; }

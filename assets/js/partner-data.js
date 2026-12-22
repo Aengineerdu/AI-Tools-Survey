@@ -2,7 +2,7 @@
    Tool facts are copied from the AI Tools and Use tool sheet. Recheck at each quarterly refresh and change VERIFIED.
    Exact prices stay in the sheet; this file holds cost bands only.
 
-   cost bands, by reader (s student, f Drexel faculty or staff, n small nonprofit, p other professional):
+   cost bands, by reader (s student, f Drexel faculty or staff, n small nonprofit, p other professional; a personal project uses p):
      0 has a free option; 1 up to about $20 a person a month; 2 more than that; "?" price not verified; "x" not offered
    provided: true when Drexel provides the tool to students and employees ("f" = faculty and staff only)
    level: most sensitive data Drexel allows: "H" High, "M" Moderate, "U" Drexel-provided but level not stated,
@@ -37,9 +37,10 @@ window.PARTNER = {
     artifacts: { name: "Claude Artifacts", cost: { s: 0, f: 0, n: 0, p: 0 }, level: "L", url: "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them", why: "Makes documents, slides and small interactive tools inside Claude, on every plan." },
     napkin: { name: "Napkin AI", cost: { s: 0, f: 0, n: 0, p: 0 }, level: "N", url: "https://www.napkin.ai/", why: "Turns a paragraph into a diagram: flows, comparisons and cycles." },
     miro: { name: "Miro", cost: { s: 0, f: 0, n: 0, p: 0 }, level: "N", url: "https://miro.com/pricing", why: "A shared whiteboard that groups ideas and drafts diagrams." },
-    adobe: { name: "Adobe Express Premium with Firefly", cost: { s: 0, f: 0, n: "?", p: "?" }, provided: true, level: "M", url: "https://drexel.edu/provost/ai/tools", why: "Makes and edits images. Adobe trained the image generator on licensed content.", care: "Label AI images, and don't present them as site photos or design evidence." },
+    adobe: { name: "Adobe Firefly (through Drexel)", cost: { s: 0, f: 0, n: "?", p: "?" }, provided: true, level: "M", url: "https://drexel.edu/provost/ai/tools", why: "Makes images from a description or a sketch you upload. Students reach it through Adobe Express Premium; faculty and professional staff also have Creative Cloud.", care: "Label AI images, and don't present them as site photos or design evidence." },
     banana: { name: "Nano Banana 3 (in Gemini)", cost: { s: 0, f: 0, n: 0, p: 0 }, level: "L", url: "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/", why: "Creates an image or changes one part of an image you upload.", care: "Label AI images, and don't present them as site photos or design evidence." },
     midjourney: { name: "Midjourney", cost: { s: 1, f: 1, n: 1, p: 1 }, level: "L", url: "https://docs.midjourney.com/docs/plans", why: "Strong for concept imagery and mood boards.", care: "Images are public unless you pay for a plan with private mode." },
+    vizcom: { name: "Vizcom", cost: { s: 0, f: 0, n: 0, p: 0 }, level: "N", url: "https://www.vizcom.com/pricing", why: "Turns a rough sketch into a rendering that follows your lines.", care: "On Vizcom's free plans, your images may be used to improve its service. Label renderings as AI-generated." },
     veras: { name: "Chaos Veras", cost: { s: "?", f: "?", n: "?", p: "?" }, level: "N", url: "https://www.chaos.com/veras", why: "Renders options from your Revit or SketchUp model while keeping its geometry.", care: "Label renderings as AI-generated." },
     flow: { name: "Google Flow", cost: { s: 1, f: 1, n: 1, p: 1 }, level: "N", url: "https://labs.google/fx/tools/flow", why: "Turns text, images or clips into short videos.", care: "Label AI-generated video when you share it." },
     descript: { name: "Descript", cost: { s: 0, f: 0, n: 0, p: 0 }, level: "N", url: "https://www.descript.com/pricing", why: "Edits video and audio you recorded by editing the transcript, and adds captions." },
@@ -82,28 +83,89 @@ window.PARTNER = {
     buffer: { name: "Buffer", cost: { s: 0, f: 0, n: 0, p: 0 }, level: "N", url: "https://buffer.com/pricing", why: "Drafts and schedules posts across social networks, free for three channels." }
   },
 
-  /* GA, GA2 = the reader's general assistant and a second one. DR = the deep research tool that fits. BUILD = the builder that fits.
-     special: Copilot Chat is not suggested for confidential work here, because the job needs a specialist tool. DECK = slides in an assistant they have. */
+
+  /* Finishes "Choose it instead if ..." for tools ranked second or third. */
+  instead: {
+    chatgptEdu: "you'd rather stay in one general assistant",
+    copilotDrexel: "you want to cross-check an answer, or the work is more sensitive",
+    copilotWork: "your files already live in Microsoft 365",
+    anyAssistant: "you'd rather not learn a specialized tool",
+    chatgpt: "you'd rather stay in the assistant you know", claude: "you'd rather stay in the assistant you know", gemini: "you'd rather stay in the assistant you know",
+    perplexity: "you want sources beside every answer",
+    superhuman: "you want grammar and tone checked in every app you type in",
+    acrobat: "you work mostly in PDFs",
+    notebook: "you want answers drawn only from documents you upload",
+    geminiDR: "you want a full report from the open web", chatgptDR: "you want a full report from the open web", eduDR: "you want a full report from the open web", claudeResearch: "you want a full report from the open web",
+    consensus: "you want a quick read on what published studies conclude",
+    elicit: "you need details from many papers in one table",
+    scite: "you need to know whether later papers dispute a source",
+    gamma: "you want a finished-looking deck fast", canva: "you want templates and a consistent look",
+    canvas: "you want to work inside Gemini", artifacts: "you want to work inside Claude",
+    napkin: "you have a paragraph and need a diagram of it", miro: "several people will work on it together",
+    adobe: "you also need to edit the image", banana: "you want to change one part of an image by describing it", midjourney: "mood matters more than accuracy",
+    vizcom: "you're starting from a hand sketch", veras: "you already have a Revit or SketchUp model",
+    flow: "you need new footage rather than edits to your own", descript: "you've already recorded the video or audio", elevenlabs: "you need narration rather than pictures",
+    julius: "you want charts and the code behind them", m365: "you want AI inside Excel itself", powerbi: "other people need a live dashboard",
+    arcgis: "your data belongs on a map",
+    skyciv: "you want to work in a browser", ansys: "you need detailed finite-element analysis",
+    infowater: "you're modeling a pressurized network", civil3d: "you're also designing the site or drainage",
+    visum: "you need a full demand model", cove: "you need loads and system comparisons", etap: "you already have ETAP",
+    wolfram: "you want exact math to check another answer", matlab: "you already work in MATLAB",
+    revit: "you already have a Revit model", autocad: "you work in 2D", openroads: "your team or client uses Bentley software",
+    bluebeam: "you compare drawing sets often", forma: "you're still testing the overall form", testfit: "parking or unit counts drive the layout", synchro: "you have a 3D model and a schedule to link",
+    eduBuild: "you want to stay inside Drexel's agreement", aistudio: "you want to try it in the browser at once", antigravity: "the project has grown beyond one screen", codex: "you want to use your ChatGPT account",
+    zoom: "your meetings are on Zoom", granola: "you like to take your own notes", otter: "you want a full live transcript",
+    asana: "you mainly need to track tasks", notion: "you want notes and tasks together", goblin: "you just need a big task broken into steps",
+    zapier: "you use many different apps", make: "you'd like to see the steps as a flowchart", studio: "you want an assistant your team can question",
+    candid: "you want to look up a foundation", instrumentl: "you apply for many grants a year", grantable: "you have past proposals to draw on", buffer: "you post to several networks"
+  },
+
+  /* Why a tool sits below another when cost, access and Drexel approval don't decide it. Completes "It's lower because ..." */
+  lower: {
+    chatgpt: "you use it too, and either would do, so the order between them isn't a judgment", claude: "you use it too, and either would do, so the order between them isn't a judgment", gemini: "you use it too, and either would do, so the order between them isn't a judgment", copilotWork: "you use it too, and either would do, so the order between them isn't a judgment",
+    copilotDrexel: "ChatGPT Edu is the one this site suggests you master first",
+    perplexity: "it's stronger at finding sources than at working through ideas or long reports",
+    consensus: "it shows what studies conclude, not whether a particular citation has been challenged",
+    elicit: "it suits a formal literature review more than a quick question",
+    geminiDR: "it searches the open web rather than a specialist database", chatgptDR: "it searches the open web rather than a specialist database",
+    canva: "it's a broad design tool rather than one made just for this", gamma: "eligible nonprofits get more from Canva at no cost",
+    miro: "it's a shared workspace first and a diagram or task tool second",
+    banana: "it's a general image tool, so it may not hold to your design's geometry",
+    elevenlabs: "it makes sound, not pictures",
+    skyciv: "we haven't reviewed its AI features yet", wolfram: "it does the math but doesn't model a structure",
+    civil3d: "water modeling is only part of what it does", arcgis: "it maps and analyzes locations but isn't a traffic model",
+    forma: "it's for early design, not detailed work", matlab: "it helps most if you already write MATLAB code",
+    openroads: "it's focused on roads rather than whole sites", revit: "it's built around a 3D model, which is more than this job needs",
+    antigravity: "it's more than a small first project needs",
+    otter: "it joins and records the meeting, which not everyone welcomes",
+    notion: "it's a whole workspace to set up", goblin: "it breaks down tasks but doesn't track a team's progress",
+    m365: "it's worth the cost mainly if you use Excel every day", julius: "it does one job, so it's another tool to learn",
+    zapier: "eligible nonprofits get a free year of Make", make: "it takes more setting up", grantable: "it's most useful once you have past proposals to load"
+  },
+
+  /* Order matters: it is the ranking, before the reader's own accounts and Drexel's tools move up.
+     GA, GA2 = the reader's general assistant and a second one they already have. DR = the deep research tool that fits. BUILD = the builder that fits.
+     specialist: a purpose-made tool stays above ones the reader already uses. special: Copilot Chat is not suggested for confidential work here, because the job needs a specialist tool. DECK = slides in an assistant they have. */
   tasks: [
-    { id: "ask", label: "Get answers or brainstorm", list: ["GA", "perplexity", "GA2"], instead: "Talk it through with a colleague, or go straight to a source you trust." },
+    { id: "ask", label: "Get answers or brainstorm", list: ["GA", "GA2", "perplexity"], instead: "Talk it through with a colleague, or go straight to a source you trust." },
     { id: "write", label: "Write or edit something", list: ["GA", "GA2", "superhuman"], instead: "Write a rough draft yourself, then ask a colleague to read it." },
     { id: "docs", label: "Get answers from documents I have", list: ["acrobat?drexel", "notebook", "GA", "GA2"], instead: "Search the document for key terms, and read the table of contents and those sections." },
     { id: "research", label: "Research a topic", ask: "What kind of research?", instead: "Ask a librarian. University and public libraries help with exactly this.", details: [
       { id: "web", label: "A broad look across the web", list: ["DR", "perplexity", "GA"] },
-      { id: "papers", label: "Academic papers", list: ["consensus", "elicit", "DR"] },
+      { id: "papers", label: "Academic papers", specialist: true, list: ["consensus", "elicit", "DR"] },
       { id: "cites", label: "Whether a citation still holds up", list: ["scite", "consensus"], noGA: true } ] },
     { id: "slides", label: "Make slides or a diagram", ask: "Which one?", instead: "Sketch it on paper first. A plain template and one clear message per slide go a long way.", details: [
       { id: "deck", label: "A slide deck", list: ["DECK", "canva?nonprofit", "gamma", "canva", "GA"] },
       { id: "diagram", label: "A diagram or infographic", special: true, list: ["napkin", "miro", "canva"] } ] },
     { id: "image", label: "Make an image or video", ask: "What do you need?", instead: "Use your own photos or sketches, or a licensed stock image.", noGA: true, details: [
       { id: "picture", label: "A picture or illustration", list: ["adobe?drexel", "banana", "midjourney"] },
-      { id: "render", label: "A rendering of a design", list: ["veras", "banana", "adobe?drexel", "midjourney"] },
+      { id: "render", label: "A rendering of a design", specialist: true, list: ["adobe?drexel", "vizcom", "veras", "banana", "midjourney"] },
       { id: "video", label: "A video or narration", list: ["descript", "flow", "elevenlabs"] } ] },
     { id: "data", label: "Analyze data", ask: "What kind of data?", instead: "Use formulas, a pivot table or a chart in your spreadsheet. You can trace every number.", details: [
       { id: "sheet", label: "A spreadsheet or table", list: ["GA", "julius", "m365"] },
       { id: "map", label: "Maps and site data", special: true, list: ["arcgis", "GA"] },
       { id: "dash", label: "Numbers for a dashboard", special: true, list: ["powerbi", "julius", "GA"] } ] },
-    { id: "calc", label: "Do an engineering calculation", only: ["s", "f", "p"], ask: "Which discipline?", engineering: true, instead: "Calculate by hand or in established software with its AI features off, then check it by a second method.", details: [
+    { id: "calc", label: "Do an engineering calculation", only: ["s", "f", "p", "h"], ask: "Which discipline?", engineering: true, instead: "Calculate by hand or in established software with its AI features off, then check it by a second method.", details: [
       { id: "struct", label: "Structural", list: ["ansys", "skyciv", "wolfram", "GA"] },
       { id: "water", label: "Water", list: ["infowater", "civil3d", "GA"] },
       { id: "traffic", label: "Traffic", list: ["visum", "arcgis", "GA"] },
@@ -111,7 +173,7 @@ window.PARTNER = {
       { id: "elec", label: "Electrical power", list: ["etap", "GA"] },
       { id: "math", label: "General math or code", list: ["GA", "wolfram", "matlab"] },
       { id: "gap", label: "Geotechnical or air quality", list: ["GA", "wolfram"], gap: "The tool sheet doesn't list a geotechnical or air-quality tool with a confirmed AI feature yet, so this is a general suggestion." } ] },
-    { id: "draw", label: "Draw, model or review a design", only: ["s", "f", "p"], ask: "What are you working on?", engineering: true, noGA: true, instead: "Use your CAD or BIM software with its AI features off, and have a teammate review the drawings.", details: [
+    { id: "draw", label: "Draw, model or review a design", only: ["s", "f", "p", "h"], ask: "What are you working on?", engineering: true, noGA: true, instead: "Use your CAD or BIM software with its AI features off, and have a teammate review the drawings.", details: [
       { id: "bim", label: "A building model", list: ["revit", "forma"] },
       { id: "civil", label: "Site or road design", list: ["civil3d", "openroads"] },
       { id: "cad", label: "2D drawings", list: ["autocad", "revit"] },

@@ -111,18 +111,17 @@ main.prose .lead { font-size:1.15rem; }
 .tcp button.btn { border:0; font:inherit; font-weight:700; cursor:pointer; } .tcp button.btn-secondary { border:2px solid var(--teal); }
 .tcp-link { background:none; border:0; padding:.6rem .25rem; min-height:44px; font:inherit; color:var(--teal); text-decoration:underline; text-underline-offset:.2em; cursor:pointer; }
 .tcp :focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
-.tcp-cards { display:grid; gap:1rem; }
+.tcp-cards { display:grid; gap:1rem; list-style:none; margin:0; padding:0; }
 .tcp-card { border:1px solid var(--line); border-radius:12px; padding:1.25rem; background:#fff; } .tcp-card.tcp-main { background:var(--teal-tint); border-color:var(--teal-tint); }
 .tcp-card h3 { margin:0 0 .4rem; } .tcp-card p { margin:0 0 .5rem; }
 .tcp-label { display:block; font-weight:700; font-size:.95rem; color:var(--teal-dark); }
 .tcp-cost { font-weight:700; }
-.tcp-also { margin:1rem 0 0; }
 .tcp-list { padding-left:1.2rem; margin:.5rem 0; } .tcp-list li { margin:.4rem 0; }
 .tcp-deeper { background:var(--gold-tint); border-radius:12px; padding:1.25rem; margin-top:1.75rem; } .tcp-deeper h3 { margin-top:0; } .tcp-deeper p { margin:.25rem 0 1rem; }
 .tcp textarea { width:100%; margin-top:.4rem; padding:.9rem; font:inherit; font-size:1rem; line-height:1.5; color:var(--ink); background:#fff; border:1px solid #8A867C; border-radius:8px; resize:vertical; }
 .tcp-answers { list-style:none; margin:0; padding:0; } .tcp-answers li { display:grid; grid-template-columns:11rem minmax(0,1fr) auto; gap:.25rem 1rem; align-items:center; border-top:1px solid var(--line); }
 .tcp-k { color:var(--muted); }
 .tcp-privacy h2 { font-size:1.5rem; }
-@media (min-width: 640px) { .tcp-grid { grid-template-columns:repeat(2, minmax(0,1fr)); } .tcp-cards { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+@media (min-width: 640px) { .tcp-grid { grid-template-columns:repeat(2, minmax(0,1fr)); } }
 @media (max-width: 520px) { .tcp-answers li { grid-template-columns:minmax(0,1fr) auto; padding:.4rem 0; } .tcp-k { grid-column:1 / -1; font-size:.9rem; } }
 .tcp-data { color:var(--muted); font-size:.95rem; }
