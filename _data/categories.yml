@@ -1,14 +1,14 @@
 # Tool names by category, copied from the tool sheet. Update at each quarterly refresh.
 - {id: general, title: General assistant, tools: "ChatGPT Edu (Drexel), ChatGPT, Claude, Gemini, Grok, Microsoft Copilot Chat, Mistral Le Chat, Perplexity, Perplexity Comet"}
-- {id: agents, title: AI agents, tools: "ChatGPT Work, Claude Cowork, Gemini agent"}
-- {id: building, title: Building without coding, tools: "Claude Code, Codex, Google AI Studio (app builder), Google Antigravity"}
-- {id: writing, title: Writing, tools: "ChatGPT writing blocks and Pages, Claude Docs, Slides and Design, Gemini Canvas, Superhuman (includes Grammarly), Wispr Flow"}
+- {id: agents, title: AI agents, tools: "ChatGPT Work, Claude Cowork, Gemini agent", also: "Make, Microsoft Copilot Studio, Perplexity Comet, Zapier"}
+- {id: building, title: Building without coding, tools: "Claude Code, Codex, Google AI Studio (app builder), Google Antigravity", also: "Claude Artifacts, Gemini Canvas, Make, Microsoft Copilot Studio, Zapier"}
+- {id: writing, title: Writing, tools: "ChatGPT writing blocks and Pages, Claude Artifacts (Docs, Slides and Design), Gemini Canvas, Superhuman (includes Grammarly), Wispr Flow"}
 - {id: presentation, title: Presentation, tools: "Canva, Gamma, Napkin AI"}
 - {id: research, title: Research and literature, tools: "Adobe Acrobat AI Assistant and PDF Spaces, ChatGPT deep research, Claude Research, Consensus, Elicit, Gemini Deep Research, Gemini Notebook, ResearchRabbit, SciSpace, Scite"}
 - {id: data, title: Data analysis, tools: "ArcGIS AI Assistants, Julius AI, Microsoft Power BI Pro (Copilot)"}
 - {id: images, title: Images and design, tools: "Adobe Firefly and Express Premium, Chaos Veras, Google Flow, Midjourney, Nano Banana 3"}
 - {id: calculation, title: Calculation, tools: "SkyCiv (structural), Autodesk InfoWater Pro (water), PTV Visum (traffic), cove.tool (HVAC), ETAP (electrical power), GitHub Copilot, MATLAB Copilot, Wolfram"}
-- {id: simulation, title: Simulation, tools: "Ansys Engineering Copilot, Autodesk Forma, COMSOL"}
+- {id: simulation, title: Simulation, tools: "Ansys Engineering Copilot, Autodesk Forma, COMSOL", also: "Autodesk InfoWater Pro, Bentley SYNCHRO+, Claude Artifacts, Claude Code, Codex, cove.tool, ETAP, Gemini Canvas, Google AI Studio, Google Antigravity, MATLAB Copilot, PTV Visum, Wolfram"}
 - {id: drafting, title: Drafting, tools: "AutoCAD, Autodesk Civil 3D, Autodesk Revit, Bentley OpenRoads Designer, Bentley OpenSite+, Bluebeam Max, TestFit"}
 - {id: project-management, title: Project management, tools: "Asana, Bentley SYNCHRO+"}
 - {id: teamwork, title: Teamwork, tools: "Fireflies.ai, Granola, Miro, Notion AI, Otter.ai, Zoom AI Companion"}

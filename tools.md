@@ -16,13 +16,15 @@ This is a limited selection, drawn from Jim Mitchell's knowledge and a survey of
 
 ## Tool names by category
 
-These are the names in the sheet as of December 2026. Each tool appears once, under its main use. Open the sheet for prices, Drexel availability and data rules.
+These are the names in the sheet as of December 2026. Each tool is listed under its main use. Simulation, AI agents and Building without coding also name tools filed elsewhere that do the job. Open the sheet for prices, Drexel availability and data rules.
 
 {% for c in site.data.categories %}
 ### {{ c.title }}
 {: #{{ c.id }}}
 
-{{ c.tools }}
+{{ c.tools }}{% if c.also %}
+
+*Also useful here:* {{ c.also }}{% endif %}
 {% endfor %}
 
 ## Find what you need with filters
