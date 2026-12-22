@@ -26,7 +26,7 @@ last_verified: December 2026
 | Chose the look from three options, then refined it: the note card, the underline, the habit boxes, the clouds background | Built the options and made each change |
 | Created the GitHub repository and turned on GitHub Pages | Wrote the Jekyll site and published each change |
 | Decided which tools to include | Researched the tools, prices and Drexel licences; marked unverified facts [DATA MISSING] instead of guessing |
-| Built the Gemini Notebook and wrote its instructions | Wrote the Notebook and Tools pages to match |
+| Built the Gemini Notebook and wrote its instructions | Wrote the Notebook and Tools pages to match; suggested and tested later changes to the instructions |
 | Reviewed every page before it went live | Drafted every page for review |
 {: tabindex="0"}
 

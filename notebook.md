@@ -27,7 +27,7 @@ If it's not clear from your question, it may also ask your discipline and your b
 
 ## What to expect in its answers
 
-- **Two or three options with trade-offs**, not a single answer. Comparisons come as a short table.
+- **Every matching tool, then a comparison.** Ask what to use for a job and it names each tool in the sheet that fits, including tools filed under another category. Then it compares two or three, with trade-offs, in a short table.
 - **For students:** Drexel-provided tools first, with a reminder to keep personal and Drexel proprietary information out of any other tool.
 - **For nonprofits:** each tool's *Very small team fit* rating and any nonprofit pricing.
 - **Dates on prices, plans and licences.** It gives the "Last verified" date and reminds you to confirm on the vendor's own page.
