@@ -22,9 +22,19 @@
   function task(a) { return P.tasks.find(function (t) { return t.id === a.task; }); }
   function detail(a) { var t = task(a); return t && t.details ? t.details.find(function (d) { return d.id === a.detail; }) : null; }
 
+  /* The reader's own general assistants, best first. ChatGPT Free takes only a few uploads a day, so it goes last for documents. */
+  function assistants(a) {
+    var order = a.task === "docs" && a.budget === 0 ? ["claude", "gemini", "chatgpt"] : ["chatgpt", "claude", "gemini"];
+    return order.filter(function (id) { return has(a, id); });
+  }
+  function noAI(a) { return (detail(a) || {}).instead || task(a).instead; }
+  function firstTest(a) {
+    return task(a).test || "run your first choice on something you've already finished, so you can judge the answer.";
+  }
+
   function resolve(token, a) {
     var drexel = isDrexel(a), conf = a.data === "conf";
-    var mine = ["chatgpt", "claude", "gemini"].filter(function (id) { return has(a, id); });
+    var mine = assistants(a);
     if (token === "GA") {
       if (drexel) return conf ? "copilotDrexel" : "chatgptEdu";
       if (conf) return "copilotWork";
@@ -32,8 +42,7 @@
     }
     if (token === "GA2") {
       if (drexel) return "copilotDrexel";
-      if (conf) return null;
-      return mine[1] || (mine[0] && has(a, "copilot") ? "copilotWork" : null);
+      return null; // two assistants the reader already uses would be a tie, so reason() mentions the other instead
     }
     if (token === "DR") {
       if (drexel) return "eduDR";
@@ -96,7 +105,7 @@
     var fit = safe.filter(function (id) { return budgetOK(id, a); });
     if (!fit.length) return { type: "none", code: "budget", head: "Nothing we list fits that budget", why: "The closest match is " + T[safe[0]].name + ", which costs more than you chose or has no price we could confirm. Doing it without a new AI tool may be the better value." };
     var picks = fit.slice(0, RANKS);
-    return { type: "pick", picks: picks, why: picks.map(function (id, i) { return reason(picks, i, a); }), gap: d && d.gap };
+    return { type: "pick", picks: picks, why: picks.map(function (id, i) { return reason(picks, i, a) + also(id, a); }), gap: d && d.gap };
   }
 
   /* ---------- Why each tool sits where it does ---------- */
@@ -127,6 +136,15 @@
     return sentence(join(out) + (owned(id, a) && !owned(up, a) ? ", though you already use it" : "")) + " Choose it instead if " + edge + ".";
   }
 
+  /* Names the assistants we left out because nothing separates them from the one we ranked. */
+  function also(id, a) {
+    var mine = assistants(a);
+    if (isDrexel(a) || a.data === "conf" || mine.indexOf(id) < 0) return "";
+    var rest = mine.filter(function (x) { return x !== id && !(a.task === "docs" && a.budget === 0 && x === "chatgpt"); }).map(function (x) { return T[x].name; });
+    if (has(a, "copilot")) rest.push("Copilot");
+    return rest.length ? " You also use " + join(rest) + ", which would probably do as well." : "";
+  }
+
   function costLabel(id, a) {
     var c = costOf(id, a), p = T[id].provided;
     if (c === 0 && isDrexel(a) && (p === true || (p === "f" && a.who === "f"))) return "Free through Drexel";
@@ -144,6 +162,11 @@
     if (a.learn === "yes") out.push("Do a first version yourself, then use the tool. Compare the two, and redo yours where the tool's is better.");
     r.picks.forEach(function (x, i) { if (T[x].care) out.push(r.picks.length > 1 ? T[x].name.replace(/ \(.*/, "") + ": " + T[x].care : T[x].care); });
     if (r.gap) out.push(r.gap);
+    if (t.caution) out.push(t.caution);
+    if (t.id === "docs" && r.picks.indexOf("notebook") >= 0) {
+      out.push("Gemini Notebook's free plan takes up to 50 documents in one notebook.");
+      if (a.who === "n") out.push("Google Workspace for Nonprofits is free to eligible nonprofits, includes Gemini Notebook and adds stronger data protection.");
+    }
     if (isDrexel(a)) {
       if (lv === "N") out.push("Drexel hasn't approved the first choice. Keep personal and Drexel information out of it.");
       if (lv === "L") out.push("Drexel limits the first choice to Low Risk information. Leave out anything personal, confidential or proprietary.");
@@ -198,16 +221,17 @@
     if (r.type === "pick") {
       if (r.picks.length === 1) L.push("(Only one tool on the Partner's list fits my answers.)");
       r.picks.forEach(function (id, i) { L.push((i + 1) + ". " + T[id].name + " (" + costLabel(id, a).toLowerCase() + "). " + T[id].why + " Why " + ORDINAL[i] + ": " + r.why[i]); });
-      L.push("- Cautions: " + cautions(a, r).join(" "));
-    } else L.push("- " + r.head + ". " + r.why, "- Without AI: " + task(a).instead);
+      L.push("- Without AI: " + noAI(a), "- Cautions: " + cautions(a, r).join(" "), "- First test: " + firstTest(a));
+    } else L.push("- " + r.head + ". " + r.why, "- Without AI: " + noAI(a));
     L.push("", "WHAT I WANT FROM YOU",
       "1. Interview me first: one round of up to five short questions about anything above that's unclear. Don't ask for names or confidential details.",
       "2. Challenge the suggestion. Say where it's weak for my situation.",
       "3. Compare the best options in a table. Include tools that aren't listed here, and include using no AI.",
       "4. For each tool, check the vendor's own page for the price, the limits of the free plan, and whether my inputs or results can be used to improve or train the service. Give a source link and date. If you can't confirm something, say so.",
       "5. If my answers to you change or contradict anything in this brief, point that out and say how it changes the ranking. Don't treat it as a mistake in the brief; I may have changed my mind.",
-      "6. Rank up to three, and say why each one is placed where it is. Commit to one as first; don't offer a tie. Tell me what would change the order, and give me a small first test.");
-    if (isDrexel(a)) L.push("7. Put Drexel-provided tools first. Keep personal and Drexel proprietary information out of any other tool.");
+      "6. Rank up to three, and say why each one is placed where it is. Commit to one as first; don't offer a tie. Tell me what would change the order, and give me a small first test.",
+      "7. Keep your answer to about one page, with the ranking first. Offer more detail, but give it only if I ask.");
+    if (isDrexel(a)) L.push("8. Put Drexel-provided tools first. Keep personal and Drexel proprietary information out of any other tool.");
     L.push("", "MORE INFORMATION", "- Tool list and advice: " + urls.site, "- Gemini Notebook that answers from the same sources: " + urls.notebook);
     return L.join("\n");
   }
@@ -285,21 +309,42 @@
     ]);
   }
 
+  /* The step we most want people to take: a second view from an AI, ideally not the one we ranked first. */
+  function secondOpinion(r) {
+    var box = el("textarea", { id: "tcp-brief", readonly: true, rows: "8", spellcheck: "false" }); box.value = brief(a, r, urls);
+    var status = el("span", { role: "status", class: "tcp-status" });
+    function manual() { box.focus(); box.select(); status.textContent = "Selected. Press Ctrl+C, or Cmd+C on a Mac."; }
+    return el("section", { class: "tcp-deeper" }, [
+      el("h3", { text: "Next: get a second opinion from an AI" }),
+      el("p", { text: r.type === "pick" ? "Our list is limited, and an AI assistant may see your situation differently or know other options. Copy this brief and paste it into one. A different assistant from our first choice gives you a more independent view." : "Our rules are simple, and an AI assistant may see your situation differently. Copy this brief and paste it into one to test our advice." }),
+      el("div", { class: "tcp-nav" }, [el("button", { type: "button", class: "btn btn-primary", text: "Copy the brief", onclick: function () {
+        if (!navigator.clipboard) return manual();
+        navigator.clipboard.writeText(box.value).then(function () { status.textContent = "Copied. Now paste it into an AI assistant."; }, manual);
+      } }), status]),
+      el("label", { for: "tcp-brief", class: "tcp-label", text: "What the brief says" }), box,
+      el("p", { class: "tcp-hint", text: "It holds only the answers you chose here. Leave out names and confidential details when you add to it." })
+    ]);
+  }
+
   function result(focus) {
     var r = decide(a), t = task(a), nodes = [];
     if (r.type === "pick") {
       nodes.push(el("p", { class: "tcp-step", text: r.picks.length > 1 ? "Our ranking" : "Our suggestion" }), el("h2", { tabindex: "-1", text: r.picks[0] === "anyAssistant" ? "Start with one free assistant" : "Start with " + T[r.picks[0]].name }));
       if (r.picks.length === 1) nodes.push(el("p", { class: "tcp-why", text: "It's the only tool on our list that fits your answers." }));
       nodes.push(el("ol", { class: "tcp-cards" }, r.picks.map(function (id, i) { return toolCard(id, i, r); })));
+      nodes.push(el("section", { class: "tcp-card tcp-noai" }, [el("h3", { text: "The no-AI way" }), el("p", { text: noAI(a) })]));
+      nodes.push(secondOpinion(r));
       nodes.push(el("h3", { text: "Before you start" }), el("ul", { class: "tcp-list" }, cautions(a, r).map(function (c) { return el("li", { text: c }); })));
-      nodes.push(el("p", {}, [el("strong", { text: "First step: " }), "run your first choice on something you've already finished, so you can judge the answer."]));
+      nodes.push(el("p", {}, [el("strong", { text: "First step: " }), firstTest(a)]));
     } else {
       nodes.push(el("p", { class: "tcp-step", text: "Our suggestion" }), el("h2", { tabindex: "-1", text: r.head }), el("p", { class: "tcp-why", text: r.why }));
       if (r.code === "ask" || r.code === "allowed") {
         if (a.who === "s") nodes.push(el("p", {}, [link("https://drexel.edu/provost/policies-calendars/policies/academic_integrity_artificial_intelligence", "Read Drexel's policy on academic integrity and AI")]));
-      } else nodes.push(el("section", { class: "tcp-card tcp-main" }, [el("p", { class: "tcp-label", text: "What to do instead" }), el("p", { text: t.instead })]));
+      } else nodes.push(el("section", { class: "tcp-card tcp-main" }, [el("p", { class: "tcp-label", text: "What to do instead" }), el("p", { text: noAI(a) })]));
       if (r.code === "data" || r.code === "fit") nodes.push(el("p", { text: "If you can take the confidential parts out, you can choose a tool for that version." }), el("div", { class: "tcp-nav" }, [el("button", { type: "button", class: "btn btn-primary", text: "Choose for a version without them", onclick: function () { a.data = "own"; next(); } })]));
     }
+
+    if (r.type === "none" && r.code !== "allowed" && r.code !== "ask") nodes.push(secondOpinion(r));
 
     var rows = answered(a).map(function (q) {
       return el("li", {}, [el("span", { class: "tcp-k", text: SHORT[q.id] }), el("span", { text: answerText(q, a) }),
@@ -307,20 +352,6 @@
     });
     var answersBlock = [el("h3", { text: "Your answers" }), el("ul", { class: "tcp-answers" }, rows)];
 
-    if (r.code !== "allowed" && r.code !== "ask") {
-      var box = el("textarea", { id: "tcp-brief", readonly: true, rows: "12", spellcheck: "false" }); box.value = brief(a, r, urls);
-      var status = el("span", { role: "status", class: "tcp-status" });
-      nodes.push(el("section", { class: "tcp-deeper" }, [
-        el("h3", { text: "Take this further in your own AI tool" }),
-        el("p", { text: "This brief sums up your answers and asks an AI assistant to interview you, question our ranking and look at options we don't list. Copy it, paste it into the assistant you use, and add a sentence about your task." }),
-        el("label", { for: "tcp-brief", class: "tcp-label", text: "Your brief" }), box,
-        el("div", { class: "tcp-nav" }, [el("button", { type: "button", class: "btn btn-primary", text: "Copy the brief", onclick: function () {
-          function manual() { box.focus(); box.select(); status.textContent = "Selected. Press Ctrl+C, or Cmd+C on a Mac."; }
-          if (!navigator.clipboard) return manual();
-          navigator.clipboard.writeText(box.value).then(function () { status.textContent = "Copied."; }, manual);
-        } }), status])
-      ]));
-    }
     nodes.push(el("section", {}, [el("h3", { text: "Learn more on this site" }), el("ul", { class: "tcp-list" }, [
       el("li", {}, [link(urls.notebook, "Ask the Gemini Notebook"), ": it answers from our tool list and advice, and shows its sources. Free, with a Google account."]),
       el("li", {}, [link(urls.tools, "Browse all the tools"), ": prices, data rules and the date each was checked."]),

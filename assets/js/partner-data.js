@@ -122,7 +122,6 @@ window.PARTNER = {
 
   /* Why a tool sits below another when cost, access and Drexel approval don't decide it. Completes "It's lower because ..." */
   lower: {
-    chatgpt: "you use it too, and either would do, so the order between them isn't a judgment", claude: "you use it too, and either would do, so the order between them isn't a judgment", gemini: "you use it too, and either would do, so the order between them isn't a judgment", copilotWork: "you use it too, and either would do, so the order between them isn't a judgment",
     copilotDrexel: "ChatGPT Edu is the one this site suggests you master first",
     perplexity: "it's stronger at finding sources than at working through ideas or long reports",
     consensus: "it shows what studies conclude, not whether a particular citation has been challenged",
@@ -144,12 +143,14 @@ window.PARTNER = {
   },
 
   /* Order matters: it is the ranking, before the reader's own accounts and Drexel's tools move up.
-     GA, GA2 = the reader's general assistant and a second one they already have. DR = the deep research tool that fits. BUILD = the builder that fits.
+     GA = the reader's general assistant. GA2 = Drexel's second one; other readers get only one, because two would tie. DR = the deep research tool that fits. BUILD = the builder that fits.
      specialist: a purpose-made tool stays above ones the reader already uses. special: Copilot Chat is not suggested for confidential work here, because the job needs a specialist tool. DECK = slides in an assistant they have. */
   tasks: [
     { id: "ask", label: "Get answers or brainstorm", list: ["GA", "GA2", "perplexity"], instead: "Talk it through with a colleague, or go straight to a source you trust." },
     { id: "write", label: "Write or edit something", list: ["GA", "GA2", "superhuman"], instead: "Write a rough draft yourself, then ask a colleague to read it." },
-    { id: "docs", label: "Get answers from documents I have", list: ["acrobat?drexel", "notebook", "GA", "GA2"], instead: "Search the document for key terms, and read the table of contents and those sections." },
+    { id: "docs", label: "Get answers from documents I have", list: ["acrobat?drexel", "notebook", "GA", "GA2"], instead: "Search the documents for key terms, and read the table of contents and those sections. For exact words, names and dates, this can be more reliable than AI.",
+      caution: "Open every citation. An answer can cite the right document and still miss something.",
+      test: "use a few documents and ask three questions you can already answer, plus one they don't answer. A good tool gets the three right and admits it can't answer the fourth." },
     { id: "research", label: "Research a topic", ask: "What kind of research?", instead: "Ask a librarian. University and public libraries help with exactly this.", details: [
       { id: "web", label: "A broad look across the web", list: ["DR", "perplexity", "GA"] },
       { id: "papers", label: "Academic papers", specialist: true, list: ["consensus", "elicit", "DR"] },
@@ -159,11 +160,11 @@ window.PARTNER = {
       { id: "diagram", label: "A diagram or infographic", special: true, list: ["napkin", "miro", "canva"] } ] },
     { id: "image", label: "Make an image or video", ask: "What do you need?", instead: "Use your own photos or sketches, or a licensed stock image.", noGA: true, details: [
       { id: "picture", label: "A picture or illustration", list: ["adobe?drexel", "banana", "midjourney"] },
-      { id: "render", label: "A rendering of a design", specialist: true, list: ["adobe?drexel", "vizcom", "veras", "banana", "midjourney"] },
-      { id: "video", label: "A video or narration", list: ["descript", "flow", "elevenlabs"] } ] },
+      { id: "render", label: "A rendering of a design", instead: "Render your sketch by hand with tone and color, or draw over a photo of the site.", specialist: true, list: ["adobe?drexel", "vizcom", "veras", "banana", "midjourney"] },
+      { id: "video", label: "A video or narration", instead: "Film and narrate it on a phone, then trim it in the phone's own editor.", list: ["descript", "flow", "elevenlabs"] } ] },
     { id: "data", label: "Analyze data", ask: "What kind of data?", instead: "Use formulas, a pivot table or a chart in your spreadsheet. You can trace every number.", details: [
       { id: "sheet", label: "A spreadsheet or table", list: ["GA", "julius", "m365"] },
-      { id: "map", label: "Maps and site data", special: true, list: ["arcgis", "GA"] },
+      { id: "map", label: "Maps and site data", instead: "Work in mapping software with its AI features off, and check a few points against a published map.", special: true, list: ["arcgis", "GA"] },
       { id: "dash", label: "Numbers for a dashboard", special: true, list: ["powerbi", "julius", "GA"] } ] },
     { id: "calc", label: "Do an engineering calculation", only: ["s", "f", "p", "h"], ask: "Which discipline?", engineering: true, instead: "Calculate by hand or in established software with its AI features off, then check it by a second method.", details: [
       { id: "struct", label: "Structural", list: ["ansys", "skyciv", "wolfram", "GA"] },

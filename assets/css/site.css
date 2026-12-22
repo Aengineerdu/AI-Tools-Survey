@@ -124,4 +124,6 @@ main.prose .lead { font-size:1.15rem; }
 .tcp-privacy h2 { font-size:1.5rem; }
 @media (min-width: 640px) { .tcp-grid { grid-template-columns:repeat(2, minmax(0,1fr)); } }
 @media (max-width: 520px) { .tcp-answers li { grid-template-columns:minmax(0,1fr) auto; padding:.4rem 0; } .tcp-k { grid-column:1 / -1; font-size:.9rem; } }
+.tcp-deeper .tcp-label { margin-top:1.25rem; }
+.tcp-noai { margin-top:1rem; border-style:dashed; border-color:#8A867C; }
 .tcp-data { color:var(--muted); font-size:.95rem; }
