@@ -8,13 +8,14 @@
   var OWNED = {
     chatgpt: ["chatgpt", "chatgptDR", "codex"],
     claude: ["claude", "claudeResearch", "artifacts"],
-    gemini: ["gemini", "notebook", "geminiDR", "canvas", "banana"],
+    gemini: ["gemini", "geminiWork", "notebook", "geminiDR", "canvas", "banana"],
     copilot: ["copilotWork", "m365", "powerbi"]
   };
 
   /* The same product under another name: once one is ranked, its general assistant adds nothing. */
   var FAMILY = { eduDR: "chatgptEdu", eduBuild: "chatgptEdu", chatgptDR: "chatgpt", codex: "chatgpt", claudeResearch: "claude", artifacts: "claude", geminiDR: "gemini", canvas: "gemini", banana: "gemini" };
-  var GENERAL = ["chatgptEdu", "copilotDrexel", "copilotWork", "anyAssistant", "chatgpt", "claude", "gemini", "eduBuild"];
+  var GENERAL = ["chatgptEdu", "copilotDrexel", "copilotWork", "geminiWork", "claudeTeam", "chatgptBiz", "teamPlan", "anyAssistant", "chatgpt", "claude", "gemini", "eduBuild"];
+  var UPGRADE = { claudeTeam: "claude", chatgptBiz: "chatgpt" }; // a paid plan of an assistant the reader knows; never moved up, because it costs more
   var RANKS = 3;
 
   function isDrexel(a) { return a.who === "s" || a.who === "f"; }
@@ -27,6 +28,19 @@
     var order = a.task === "docs" && a.budget === 0 ? ["claude", "gemini", "chatgpt"] : ["chatgpt", "claude", "gemini"];
     return order.filter(function (id) { return has(a, id); });
   }
+  /* General assistants for confidential work outside Drexel: only plans whose terms keep content out of training.
+     The reader's own platform comes first, and the other platform is left out. Team plans need two seats, so not for a personal project. */
+  function workAssistants(a) {
+    var out = [];
+    if (has(a, "copilot")) out.push("copilotWork");
+    if (has(a, "gemini")) out.push("geminiWork");
+    if (!out.length) out = a.who === "n" ? ["geminiWork", "copilotWork"] : ["copilotWork", "geminiWork"];
+    if (a.who !== "h") {
+      var c = has(a, "claude"), g = has(a, "chatgpt");
+      out.push(c === g ? "teamPlan" : c ? "claudeTeam" : "chatgptBiz");
+    }
+    return out;
+  }
   function noAI(a) { return (detail(a) || {}).instead || task(a).instead; }
   function firstTest(a) {
     return task(a).test || "run your first choice on something you've already finished, so you can judge the answer.";
@@ -37,7 +51,6 @@
     var mine = assistants(a);
     if (token === "GA") {
       if (drexel) return conf ? "copilotDrexel" : "chatgptEdu";
-      if (conf) return "copilotWork";
       return mine[0] || (has(a, "copilot") ? "copilotWork" : "anyAssistant");
     }
     if (token === "GA2") {
@@ -69,8 +82,8 @@
     var t = task(a), d = detail(a), src = d || t, noGA = t.noGA || src.noGA;
     var tokens = src.list.concat(noGA ? [] : ["GA"]);
     var ids = [];
-    tokens.forEach(function (k) {
-      var id = resolve(k, a);
+    var conf = a.data === "conf" && !isDrexel(a);
+    tokens.reduce(function (all, k) { return all.concat(k === "GA" && conf ? workAssistants(a) : resolve(k, a)); }, []).forEach(function (id) {
       if (id && ids.indexOf(id) < 0 && costOf(id, a) !== "x") ids.push(id);
     });
     return ids.filter(function (id) {
@@ -80,6 +93,7 @@
 
   function shortlist(a) {
     var t = task(a), src = detail(a) || t, ids = candidates(a);
+    if (!isDrexel(a) && has(a, "gemini") && !has(a, "copilot")) ids = ids.filter(function (id) { return id !== "m365"; }); // an add-on to a rival platform
     function lift(test) { ids = ids.filter(test).concat(ids.filter(function (id) { return !test(id); })); }
     if (isDrexel(a)) {
       if (!t.engineering) lift(function (id) { return T[id].provided === true; });
@@ -121,19 +135,22 @@
     if (i === 0) {
       if (given(id, a)) out.push("Drexel provides it"); else if (owned(id, a)) out.push("you already use it");
       out.push(general(id) ? "it can do this without a separate tool" : "it's made for this kind of job");
-      if (c === 0 && !given(id, a)) out.push("it has a free option");
+      if (c === 0 && !given(id, a)) out.push(id === "geminiWork" && a.who === "n" ? "it's free to eligible nonprofits" : T[id].costNote ? "it may cost you nothing extra" : "it has a free option");
+      if (T[id].needs && !owned(id, a)) return sentence(join(out)) + " But " + T[id].needs + ".";
       return sentence(join(out) + (c === "?" ? ", but we couldn't confirm its price" : ""));
     }
     var up = picks[i - 1], u = costOf(up, a);
     if (given(up, a) && !given(id, a)) out.push("Drexel doesn't provide it");
-    if (owned(up, a) && !owned(id, a)) out.push("it would be new to you");
+    if (owned(up, a) && !owned(id, a) && !has(a, UPGRADE[id])) out.push("it would be new to you");
     if (!general(up) && general(id)) out.push("it's a general assistant rather than a specialist");
     if (c === "?" && u !== "?") out.push("we couldn't confirm its price");
     if (c !== "?" && u !== "?" && c > u) out.push("it costs more");
+    if (T[id].needs && !isDrexel(a)) out.push(T[id].needs);
     if (a.data === "conf" && T[up].level === "H" && T[id].level === "M") out.push("Drexel allows less sensitive data in it");
+    if (id === "geminiWork" && up === "copilotWork" && owned(up, a) === owned(id, a)) out = ["the two are equal for this, so go with the one your organization already has"];
     var edge = P.instead[id];
     if (!out.length) out.push(P.lower[id]);
-    return sentence(join(out) + (owned(id, a) && !owned(up, a) ? ", though you already use it" : "")) + " Choose it instead if " + edge + ".";
+    return sentence(join(out) + (owned(id, a) && !owned(up, a) ? ", though you already use it" : has(a, UPGRADE[id]) ? ", though you already know the assistant" : "")) + " Choose it instead if " + edge + ".";
   }
 
   /* Names the assistants we left out because nothing separates them from the one we ranked. */
@@ -148,7 +165,8 @@
   function costLabel(id, a) {
     var c = costOf(id, a), p = T[id].provided;
     if (c === 0 && isDrexel(a) && (p === true || (p === "f" && a.who === "f"))) return "Free through Drexel";
-    return c === 0 ? "Free option" : c === 1 ? "Up to about $20 a month" : c === 2 ? "More than $20 a month" : "Price not confirmed";
+    if (c === 0 && T[id].costNote) return T[id].costNote;
+    return c === 0 ? "Free option" : c === 1 ? "Up to about $20 a month per person" : c === 2 ? "More than $20 a month per person" : "Price not confirmed";
   }
 
   function dataLabel(id, a) {
@@ -163,6 +181,7 @@
     r.picks.forEach(function (x, i) { if (T[x].care) out.push(r.picks.length > 1 ? T[x].name.replace(/ \(.*/, "") + ": " + T[x].care : T[x].care); });
     if (r.gap) out.push(r.gap);
     if (t.caution) out.push(t.caution);
+    if (a.detail === "sheet" && (r.picks.indexOf("copilotWork") >= 0 || r.picks.indexOf("copilotDrexel") >= 0)) out.push("Copilot Chat's basic version doesn't work inside Excel. Upload the file or paste the table, then check a few totals yourself.");
     if (t.id === "docs" && r.picks.indexOf("notebook") >= 0) {
       out.push("Gemini Notebook's free plan takes up to 50 documents in one notebook.");
       if (a.who === "n") out.push("Google Workspace for Nonprofits is free to eligible nonprofits, includes Gemini Notebook and adds stronger data protection.");
@@ -227,10 +246,10 @@
       "1. Interview me first: one round of up to five short questions about anything above that's unclear. Don't ask for names or confidential details.",
       "2. Challenge the suggestion. Say where it's weak for my situation.",
       "3. Compare the best options in a table. Include tools that aren't listed here, and include using no AI.",
-      "4. For each tool, check the vendor's own page for the price, the limits of the free plan, and whether my inputs or results can be used to improve or train the service. Give a source link and date. If you can't confirm something, say so.",
+      "4. For each tool, check the vendor's own page for the price, the limits of the free plan, and whether my inputs or results can be used to improve or train the service. Put the web address of the page beside each fact, with the date. If you can't confirm something, say so.",
       "5. If my answers to you change or contradict anything in this brief, point that out and say how it changes the ranking. Don't treat it as a mistake in the brief; I may have changed my mind.",
       "6. Rank up to three, and say why each one is placed where it is. Commit to one as first; don't offer a tie. Tell me what would change the order, and give me a small first test.",
-      "7. Keep your answer to about one page, with the ranking first. Offer more detail, but give it only if I ask.");
+      "7. After the interview, keep your answer under 400 words, including the table, with the ranking first. Offer more detail, but give it only if I ask.");
     if (isDrexel(a)) L.push("8. Put Drexel-provided tools first. Keep personal and Drexel proprietary information out of any other tool.");
     L.push("", "MORE INFORMATION", "- Tool list and advice: " + urls.site, "- Gemini Notebook that answers from the same sources: " + urls.notebook);
     return L.join("\n");

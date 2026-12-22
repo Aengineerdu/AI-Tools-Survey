@@ -7,6 +7,7 @@
    provided: true when Drexel provides the tool to students and employees ("f" = faculty and staff only)
    level: most sensitive data Drexel allows: "H" High, "M" Moderate, "U" Drexel-provided but level not stated,
           "L" Low (public) only, "S" licensed software whose AI feature Drexel has not reviewed, "N" not approved
+   costNote replaces "Free option" when the cost depends on a plan the reader's organization has. needs: what the reader must have or buy first.
    work: true when a work or organization sign-in keeps prompts out of model training (non-Drexel confidential data) */
 window.PARTNER = {
   VERIFIED: "December 2026",
@@ -14,7 +15,11 @@ window.PARTNER = {
   tools: {
     chatgptEdu: { name: "ChatGPT Edu (Drexel)", cost: { s: 0, f: 0 }, provided: true, level: "U", url: "https://drexel.edu/provost/ai/tools", why: "Drexel's main general assistant. Your work stays inside Drexel's agreement instead of a personal account." },
     copilotDrexel: { name: "Microsoft Copilot Chat (Drexel sign-in)", cost: { s: 0, f: 0 }, provided: true, level: "H", url: "https://drexel.edu/provost/ai/tools", why: "Signed in with your Drexel account, it keeps prompts inside Drexel's agreement and out of model training.", care: "Check that you're signed in with your Drexel account. Signed out, it's for public information only." },
-    copilotWork: { name: "Microsoft Copilot Chat (work sign-in)", cost: { n: 0, p: 0 }, work: true, url: "https://www.microsoft.com/en-us/microsoft-365-copilot/pricing", why: "A general assistant with enterprise data protection, at no extra cost with eligible Microsoft 365 business plans.", care: "Sign in with your work account, not a personal one." },
+    copilotWork: { name: "Microsoft Copilot Chat (work sign-in)", cost: { n: 0, p: 0 }, work: true, costNote: "No extra cost with an eligible Microsoft 365 plan", needs: "it takes an eligible Microsoft 365 plan", url: "https://www.microsoft.com/en-us/microsoft-365-copilot/pricing", why: "A general assistant with enterprise data protection, at no extra cost with eligible Microsoft 365 business plans.", care: "Sign in with your work account, not a personal one." },
+    geminiWork: { name: "Gemini (Workspace sign-in)", cost: { n: 0, p: 0 }, work: true, costNote: "Included with Google Workspace; free to eligible nonprofits", needs: "it takes a Google Workspace account", url: "https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub?hl=en", why: "A general assistant. With a qualifying Workspace account, Google doesn't train on your chats and files without permission.", care: "Sign in with your Workspace account, not a personal Gmail one." },
+    claudeTeam: { name: "Claude Team", cost: { n: 1, p: 1 }, work: true, needs: "you have to buy at least two seats", url: "https://claude.com/pricing", why: "Claude for a small group, with training on your content off by default. Eligible nonprofits pay less.", care: "Use the Team workspace. A personal Claude plan, even a paid one, has different data terms." },
+    chatgptBiz: { name: "ChatGPT Business", cost: { n: 1, p: 1 }, work: true, needs: "you have to buy at least two seats", url: "https://openai.com/enterprise-privacy/", why: "ChatGPT for a small group, with training on your content off by default. Eligible nonprofits pay less.", care: "Use the Business workspace. A personal ChatGPT plan, even a paid one, has different data terms." },
+    teamPlan: { name: "A team plan: Claude Team or ChatGPT Business", cost: { n: 1, p: 1 }, work: true, needs: "you have to buy at least two seats", url: "https://aengineerdu.github.io/AI-Tools-Survey/tools/#general", why: "Both turn off training on your content by default, and eligible nonprofits pay less. Compare them on a sample of your own work.", care: "Use the team workspace. Personal plans, even paid ones, have different data terms." },
     anyAssistant: { name: "One general assistant: ChatGPT, Claude or Gemini", cost: { n: 0, p: 0 }, url: "https://aengineerdu.github.io/AI-Tools-Survey/tools/#general", why: "All three have free versions that handle everyday work. Pick one and learn it well." },
     chatgpt: { name: "ChatGPT", cost: { s: 0, f: 0, n: 0, p: 0 }, level: "L", url: "https://chatgpt.com/pricing", why: "A general assistant for writing, analysis and questions.", care: "Personal accounts use your chats for training unless you turn that off in settings." },
     claude: { name: "Claude", cost: { s: 0, f: 0, n: 0, p: 0 }, level: "L", url: "https://claude.com/pricing", why: "A general assistant, strong on long documents and careful writing.", care: "Check the training setting in your account before you start." },
@@ -46,7 +51,7 @@ window.PARTNER = {
     descript: { name: "Descript", cost: { s: 0, f: 0, n: 0, p: 0 }, level: "N", url: "https://www.descript.com/pricing", why: "Edits video and audio you recorded by editing the transcript, and adds captions." },
     elevenlabs: { name: "ElevenLabs", cost: { s: 0, f: 0, n: 0, p: 0 }, level: "N", url: "https://elevenlabs.io/pricing", why: "Turns a script into natural narration.", care: "Say when a voice is synthetic, and clone a voice only with written consent. The free plan lists no commercial licence." },
     julius: { name: "Julius AI", cost: { s: 0, f: 0, n: 0, p: 0 }, level: "N", url: "https://www.julius.ai/", why: "Answers questions about a spreadsheet, draws charts and shows the code it used.", care: "Check the code, not just the chart." },
-    m365: { name: "Microsoft 365 Copilot", cost: { s: "x", f: 0, n: 2, p: 2 }, provided: "f", level: "H", work: true, url: "https://www.microsoft.com/en-us/microsoft-365-copilot/pricing", why: "Works inside Word, Excel, PowerPoint, Outlook and Teams, using your own files." },
+    m365: { name: "Microsoft 365 Copilot", cost: { s: "x", f: 0, n: 1, p: 1 }, provided: "f", level: "H", work: true, url: "https://www.microsoft.com/en-us/microsoft-365-copilot/pricing", why: "Works inside Word, Excel, PowerPoint, Outlook and Teams, using your own files.", needs: "it's an add-on to a Microsoft 365 plan" },
     powerbi: { name: "Microsoft Power BI Pro (Copilot)", cost: { s: "x", f: "?", n: "?", p: "?" }, level: "H", url: "https://drexel.edu/provost/ai/tools", why: "Builds dashboards people can question in plain English." },
     arcgis: { name: "ArcGIS AI Assistants", cost: { s: 0, f: 0, n: "?", p: "?" }, provided: true, level: "L", url: "https://drexel.edu/provost/ai/tools", why: "Makes maps and runs analyses from plain-English requests inside ArcGIS." },
     skyciv: { name: "SkyCiv", cost: { s: "?", f: "?", p: "?" }, level: "N", url: "https://skyciv.com/pricing/student-account/", why: "Browser-based beam, truss, frame and 3D analysis with an AI model assistant." },
@@ -89,6 +94,8 @@ window.PARTNER = {
     chatgptEdu: "you'd rather stay in one general assistant",
     copilotDrexel: "you want to cross-check an answer, or the work is more sensitive",
     copilotWork: "your files already live in Microsoft 365",
+    geminiWork: "your files already live in Google Drive",
+    claudeTeam: "two or more of you will use it often", chatgptBiz: "two or more of you will use it often", teamPlan: "two or more of you will use it often",
     anyAssistant: "you'd rather not learn a specialized tool",
     chatgpt: "you'd rather stay in the assistant you know", claude: "you'd rather stay in the assistant you know", gemini: "you'd rather stay in the assistant you know",
     perplexity: "you want sources beside every answer",
