@@ -6,7 +6,7 @@ last_verified: December 2026
 
 # Tools by category
 
-All the tool data lives in one Google Sheet, so there's a single, dated place to check and update it. The sheet lists 65 tools as of December 2026, across general assistants, engineering calculation and drafting, writing, research, fundraising and more.
+All the tool data lives in one Google Sheet, so there's a single, dated place to check and update it. The sheet lists 79 tools as of December 2026, across general assistants, AI agents, tools for building without coding, engineering calculation and drafting, writing, research, fundraising and more.
 
 <p class="buttons"><a class="btn btn-primary" href="{{ site.sheet_url }}" target="_blank" rel="noopener">Open the tool sheet</a> <a class="btn btn-secondary" href="{{ '/notebook/' | relative_url }}">Or ask the notebook</a></p>
 
@@ -27,7 +27,7 @@ These are the names in the sheet as of December 2026. Each tool appears once, un
 
 ## Find what you need with filters
 
-Sixty-five rows is too many to scroll. Use the filter buttons in the header row to show only the tools that fit you.
+Seventy-nine rows is too many to scroll. Use the filter buttons in the header row to show only the tools that fit you.
 
 1. Open the **Tools** tab.
 2. Click the small **filter icon** (three stacked lines) at the right of a column heading, for example **Audience**.
@@ -44,6 +44,8 @@ You only have view access, so Google Sheets gives you a **temporary filter view*
 |---|---|
 | A CAEE student looking for free tools | Student cost per year: text contains *$0* |
 | A student working with Drexel data | OK for Drexel data: text starts with *Y*. Then read the risk level shown in the cell |
+| Anyone who already has a Google, OpenAI or Anthropic account | Company: that company's name |
+| Someone who wants to build a calculator or simulation without programming | Category: *Building without coding* |
 | A structural engineering team | Disciplines: text contains *Structural* |
 | A nonprofit on a tight budget | Audience: Nonprofit or Both · Very small team fit: text contains *Fits* |
 {: tabindex="0"}
@@ -55,6 +57,7 @@ The **Tool name** column stays in place as you scroll right, so you always know 
 | Column | What it contains | Why it's there |
 |---|---|---|
 | Tool name | The product, and the AI feature where it's part of larger software | So you know exactly what to look for |
+| Company | The company that builds and offers the tool | See everything available from a company whose account you already have |
 | Category | The tool's main use, such as General assistant, Writing, Calculation (Structural) or Fundraising and grants | Your first filter: start with the kind of job you need done |
 | Also useful for | Other categories where the tool helps | Many tools do several jobs. Search here so you don't miss one filed under another category |
 | Audience | Student, Nonprofit or Both | Filters out tools meant for the other group |

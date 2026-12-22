@@ -32,7 +32,7 @@ If it's not clear from your question, it may also ask your discipline and your b
 - **For nonprofits:** each tool's *Very small team fit* rating and any nonprofit pricing.
 - **Dates on prices, plans and licences.** It gives the "Last verified" date and reminds you to confirm on the vendor's own page.
 - **Plain gaps.** If the sources don't cover something, it says so instead of guessing.
-- **No coding tools** unless you ask for them.
+- **No coding tools** unless you ask for them, or say you want to build something such as a calculator or simulation. The sheet’s *Building without coding* tools work from a plain-English description. Check the method and numbers of anything you build.
 - **A closing reminder** that a general AI assistant (ChatGPT, Claude, Gemini, Copilot) may already do the job before you buy a specialized tool.
 
 ## Good questions to ask it
