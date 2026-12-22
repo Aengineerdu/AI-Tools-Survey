@@ -14,6 +14,8 @@ Your instructor decides whether and how you may use AI. Drexel’s policy on [ac
 
 ## 2. Use Drexel-provided tools first
 
+For a quick suggestion that puts Drexel’s tools first, choose “Drexel student” in the [Tool Choice Partner]({{ '/tool-choice-partner/' | relative_url }}).
+
 Drexel provides these AI tools to students. The last column shows the most sensitive data Drexel allows in each, from [Drexel’s AI tools page](https://drexel.edu/provost/ai/tools) as of December 2026.
 
 | Tool | What it’s good for | Cost to you | Data allowed |

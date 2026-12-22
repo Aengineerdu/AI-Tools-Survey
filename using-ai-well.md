@@ -10,7 +10,7 @@ last_verified: December 2026
 
 ## Getting good answers
 
-**1. Master one tool, and keep a second for cross-checks.** One general-purpose assistant can now do most of what a student or a small office needs. Learn its features well: projects, file uploads, instructions and memory. Keep a second assistant for checking answers that matter; when two models agree, you can be more confident, and when they disagree, you know where to look. For Drexel work, make your main tool a Drexel-provided one such as ChatGPT Edu.
+**1. Master one tool, and keep a second for cross-checks.** One general-purpose assistant can now do most of what a student or a small office needs. Learn its features well: projects, file uploads, instructions and memory. Keep a second assistant for checking answers that matter; when two models agree, you can be more confident, and when they disagree, you know where to look. For Drexel work, make your main tool a Drexel-provided one such as ChatGPT Edu. Not sure which to start with? The [Tool Choice Partner]({{ '/tool-choice-partner/' | relative_url }}) suggests one in about two minutes.
 
 **2. Write instructions.** Most assistants let you set standing instructions for your whole account and for each project. Tell it who you are, your discipline, the units you use, the code editions that apply and the format you want. For example: “I’m a senior architectural engineering student. Use US units with SI in parentheses. Cite the code edition. Answer in short bullets.” When an answer disappoints, fix the instructions, not just the answer.
 

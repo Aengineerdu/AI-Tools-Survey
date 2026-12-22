@@ -6,7 +6,7 @@
 - {id: presentation, title: Presentation, tools: "Canva, Gamma, Napkin AI"}
 - {id: research, title: Research and literature, tools: "Adobe Acrobat AI Assistant and PDF Spaces, ChatGPT deep research, Claude Research, Consensus, Elicit, Gemini Deep Research, Gemini Notebook, ResearchRabbit, SciSpace, Scite"}
 - {id: data, title: Data analysis, tools: "ArcGIS AI Assistants, Julius AI, Microsoft Power BI Pro (Copilot)"}
-- {id: images, title: Images and design, tools: "Adobe Firefly and Express Premium, Chaos Veras, Google Flow, Midjourney, Nano Banana 3"}
+- {id: images, title: Images and design, tools: "Adobe Firefly and Express Premium, Chaos Veras, Google Flow, Midjourney, Nano Banana 3, Vizcom"}
 - {id: calculation, title: Calculation, tools: "SkyCiv (structural), Autodesk InfoWater Pro (water), PTV Visum (traffic), cove.tool (HVAC), ETAP (electrical power), GitHub Copilot, MATLAB Copilot, Wolfram"}
 - {id: simulation, title: Simulation, tools: "Ansys Engineering Copilot, Autodesk Forma, COMSOL", also: "Autodesk InfoWater Pro, Bentley SYNCHRO+, ChatGPT Edu (Drexel), Claude Artifacts, Claude Code, Codex, cove.tool, ETAP, Gemini Canvas, Google AI Studio, Google Antigravity, MATLAB Copilot, PTV Visum, Wolfram"}
 - {id: drafting, title: Drafting, tools: "AutoCAD, Autodesk Civil 3D, Autodesk Revit, Bentley OpenRoads Designer, Bentley OpenSite+, Bluebeam Max, TestFit"}

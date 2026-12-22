@@ -12,6 +12,8 @@ The Gemini Notebook (Google's new name for NotebookLM) is a practical guide to A
 
 Free. Google asks you to sign in with any Google account (Gmail or other) to open it. New to Gemini Notebook? Google explains it in its [Gemini Notebook help page](https://support.google.com/gemininotebook/answer/16164461?hl=en).
 
+Want a quicker route? The [Tool Choice Partner]({{ '/tool-choice-partner/' | relative_url }}) suggests a tool in about two minutes, with no sign-in. Come back here for follow-up questions.
+
 **Notebook sources last refreshed:** {{ site.notebook_refreshed }}
 
 ## Getting started: tell it who you are
