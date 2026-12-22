@@ -18,7 +18,7 @@ Drexel provides these AI tools to students. The last column shows the most sensi
 
 | Tool | What it’s good for | Cost to you | Data allowed |
 | --- | --- | --- | --- |
-| ChatGPT Edu (students since August 2026) | Your main general assistant: writing, analysis, file uploads | Free (Drexel-provided) | No level given; Drexel points to the ChatGPT terms of use |
+| ChatGPT Edu (students since August 2026) | Your main general assistant: writing, analysis, file uploads, deep research, and simple simulations you describe in plain English (check the method and numbers) | Free (Drexel-provided) | No level given; Drexel points to the ChatGPT terms of use |
 | Microsoft Copilot Chat | Quick questions; sponsor or client files, with their permission | Free (Drexel-provided) | High Risk when signed in with your Drexel account; otherwise Low Risk |
 | Zoom AI Companion | Meeting summaries and action items | Free (Drexel-provided) | High Risk if not recorded or transcribed; Low Risk if it is |
 | Adobe Acrobat AI Assistant, Express Premium, PDF Spaces | Summarizing and questioning long PDFs, such as specs and reports | Free (Drexel-provided) | Moderate Risk |
