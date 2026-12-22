@@ -39,7 +39,7 @@ main.wide { max-width:1200px; margin:0 auto; padding:3.5rem 5vw 4rem; }
 
 /* Home */
 .quick { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1rem 2rem; align-items:center; background:var(--gold-tint); border:2px solid var(--gold); border-radius:var(--radius); padding:1.5rem 1.75rem; margin-bottom:3rem; }
-.quick h2 { margin:0 0 .4rem; } .quick p { margin:0; max-width:68ch; }
+.quick h2 { margin:0 0 .4rem; } .quick p { margin:0; max-width:68ch; } .quick p.eyebrow { margin-bottom:.35rem; }
 @media (max-width: 700px) { .quick { grid-template-columns:minmax(0,1fr); margin-bottom:2.25rem; } .quick .btn { justify-self:start; } }
 .hero { display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); gap:2rem; align-items:start; }
 .hero-text { grid-column:span 7; }
