@@ -274,7 +274,10 @@
     return n;
   }
   function link(href, text) { return el("a", { href: href, target: "_blank", rel: "noopener", text: text }); }
+  /* A fail-safe: if nobody has reviewed the tool facts for 120 days, say so on every screen. */
+  function stale(now) { return now - new Date(P.CHECKED + "T12:00:00") > 120 * 864e5; }
   function show(nodes, focus) {
+    if (stale(new Date())) nodes = [el("p", { class: "tcp-stale", role: "note", text: "These tool facts were last checked in " + P.VERIFIED + " and may be out of date. Confirm prices, plans and privacy terms with the vendor before you choose." })].concat(nodes);
     root.replaceChildren.apply(root, nodes);
     if (focus) {
       var h = root.querySelector("h2"); h.focus({ preventScroll: true });

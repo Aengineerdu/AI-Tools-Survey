@@ -38,6 +38,9 @@ main.wide { max-width:1200px; margin:0 auto; padding:3.5rem 5vw 4rem; }
 .mark { text-decoration:underline; text-decoration-color:var(--gold); text-decoration-thickness:6px; text-underline-offset:8px; text-decoration-skip-ink:none; }
 
 /* Home */
+.quick { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1rem 2rem; align-items:center; background:var(--gold-tint); border:2px solid var(--gold); border-radius:var(--radius); padding:1.5rem 1.75rem; margin-bottom:3rem; }
+.quick h2 { margin:0 0 .4rem; } .quick p { margin:0; max-width:68ch; }
+@media (max-width: 700px) { .quick { grid-template-columns:minmax(0,1fr); margin-bottom:2.25rem; } .quick .btn { justify-self:start; } }
 .hero { display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); gap:2rem; align-items:start; }
 .hero-text { grid-column:span 7; }
 .note-card { grid-column:span 5; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:1.75rem; border-top:6px solid var(--gold); box-shadow:0 4px 14px rgba(31,30,28,.06); }
@@ -126,4 +129,5 @@ main.prose .lead { font-size:1.15rem; }
 @media (max-width: 520px) { .tcp-answers li { grid-template-columns:minmax(0,1fr) auto; padding:.4rem 0; } .tcp-k { grid-column:1 / -1; font-size:.9rem; } }
 .tcp-deeper .tcp-label { margin-top:1.25rem; }
 .tcp-noai { margin-top:1rem; border-style:dashed; border-color:#8A867C; }
+.tcp-stale { margin:0 0 1rem; padding:.9rem 1.1rem; background:var(--tomato-tint); border-left:6px solid var(--tomato); border-radius:8px; }
 .tcp-data { color:var(--muted); font-size:.95rem; }

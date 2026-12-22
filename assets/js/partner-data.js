@@ -11,6 +11,7 @@
    work: true when a work or organization sign-in keeps prompts out of model training (non-Drexel confidential data) */
 window.PARTNER = {
   VERIFIED: "December 2026",
+  CHECKED: "2026-12-22", // date of the last quarterly review. After 120 days the page warns readers.
 
   tools: {
     chatgptEdu: { name: "ChatGPT Edu (Drexel)", cost: { s: 0, f: 0 }, provided: true, level: "U", url: "https://drexel.edu/provost/ai/tools", why: "Drexel's main general assistant. Your work stays inside Drexel's agreement instead of a personal account." },

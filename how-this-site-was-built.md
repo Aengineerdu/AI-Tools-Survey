@@ -14,6 +14,7 @@ last_verified: December 2026
 | --- | --- | --- |
 | Claude (Opus 5.5 and 5.6, in a Claude project) | Site code and layout; page drafts; three design options to choose from; the tool sheet’s first draft and research | Jim, who read every page, scanned every row of the tool sheet and spot-checked entries |
 | Gemini Notebook | Answering questions from the tool sheet and this site. Jim supplied the Google Sheet with tools in it. | Jim, by testing questions |
+| Claude (Opus 5.6) | The Tool Choice Partner: its questions, rules, rankings and code. No AI runs on the page. | Jim, who set the approach and tested it by running its briefs in Gemini, ChatGPT and Grok |
 | GitHub Pages | Hosting the site | Not AI |
 {: tabindex="0"}
 
@@ -35,7 +36,8 @@ last_verified: December 2026
 1. **Pages** are short text files in Markdown, stored in the [AI-Tools-Survey repository](https://github.com/Aengineerdu/AI-Tools-Survey) on GitHub.
 2. **Jekyll**, the site builder built into GitHub Pages, adds the shared header, menu and “Last verified” footer to every page.
 3. **GitHub Pages** publishes the site within a minute or two of each change.
-4. **Tool data** lives in one Google Sheet, not in the pages, so a quarterly update means changing the sheet and re-syncing the notebook.
+4. **Tool data** lives in one Google Sheet. The notebook syncs from it. The Tools page and the Tool Choice Partner hold copies of a few facts, so Claude compares them with the sheet each week and Jim approves any change.
+5. **The Tool Choice Partner** follows fixed rules in the reader’s browser. It sends and saves nothing.
 
 The first version took one afternoon, on 21 December 2026, working in conversation: Jim described what he wanted, Claude built it, and Jim looked and asked for changes.
 

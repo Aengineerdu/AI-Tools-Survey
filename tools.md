@@ -6,9 +6,11 @@ last_verified: December 2026
 
 # Tools by category
 
-All the tool data lives in one Google Sheet, so there's a single, dated place to check and update it. The sheet lists 79 tools as of December 2026, across general assistants, AI agents, tools for building without coding, engineering calculation and drafting, writing, research, fundraising and more.
+All the tool data lives in one Google Sheet, so there's a single, dated place to check and update it. The sheet lists 80 tools as of December 2026, across general assistants, AI agents, tools for building without coding, engineering calculation and drafting, writing, research, fundraising and more.
 
 <p class="buttons"><a class="btn btn-primary" href="{{ site.sheet_url }}" target="_blank" rel="noopener">Open the tool sheet</a> <a class="btn btn-secondary" href="{{ '/notebook/' | relative_url }}">Or ask the notebook</a></p>
+
+**Not sure where to start?** The [Tool Choice Partner]({{ '/tool-choice-partner/' | relative_url }}) asks a few quick questions and ranks up to three tools for your task.
 
 Anyone with the link can view the sheet; you don't need to sign in. Prices and plans change month to month, so every row carries its own **Last verified** date. Confirm on the vendor's page before you buy.
 
