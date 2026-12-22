@@ -1,0 +1,24 @@
+---
+title: Tool Choice Partner
+permalink: /tool-choice-partner/
+description: Answer up to nine quick questions and get a suggested AI tool, or a reason to skip AI. Nothing you choose leaves your browser.
+main_class: prose
+last_verified: December 2026
+private_page: true
+---
+<h1>Tool Choice Partner</h1>
+<p class="lead">Answer up to nine quick questions. You’ll get one AI tool to start with and a runner-up, or a good reason to skip AI. It takes about two minutes.</p>
+
+<div id="partner" class="tcp" data-site="{{ '/' | absolute_url }}" data-notebook="{{ site.notebook_url }}" data-tools="{{ '/tools/' | relative_url }}" data-advice="{{ '/using-ai-well/' | relative_url }}" data-ethics="{{ '/ethics/' | relative_url }}">
+  <noscript><p>The Partner needs JavaScript, which is turned off in this browser. You can <a href="{{ '/tools/' | relative_url }}">browse the tools</a> or <a href="{{ site.notebook_url }}">ask the Gemini Notebook</a> instead.</p></noscript>
+</div>
+
+<section class="tcp-privacy">
+  <h2>Your answers stay with you</h2>
+  <p>There’s nothing to type and no sign-in. No AI runs on this page: it follows fixed rules written by Jim Mitchell and Claude. Your answers are never sent or saved, and closing the page erases them. GitHub, which hosts this site, and Google, which supplies its fonts, can see that a browser loaded the page, but not what you chose.</p>
+  <p>If you paste the brief into an AI tool, that tool’s privacy terms apply from then on.</p>
+  <p class="fine">The suggestions come from a limited list of tools, last verified in December 2026. Confirm prices and terms with the vendor.</p>
+</section>
+
+<script src="{{ '/assets/js/partner-data.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/partner.js' | relative_url }}"></script>
