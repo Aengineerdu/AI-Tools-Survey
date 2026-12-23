@@ -23,9 +23,13 @@
   function task(a) { return P.tasks.find(function (t) { return t.id === a.task; }); }
   function detail(a) { var t = task(a); return t && t.details ? t.details.find(function (d) { return d.id === a.detail; }) : null; }
 
-  /* The reader's own general assistants, best first. ChatGPT Free takes only a few uploads a day, so it goes last for documents. */
+  /* A drawing task counts as engineering work unless the detail says it doesn't (a vector graphic). */
+  function engineering(a) { var d = detail(a); return d && d.engineering !== undefined ? d.engineering : !!task(a).engineering; }
+
+  /* The reader's own general assistants, best first. ChatGPT Free takes only a few uploads a day, so it goes last for documents.
+     Claude goes first for vector graphics: its help pages confirm that it draws in SVG. */
   function assistants(a) {
-    var order = a.task === "docs" && a.budget === 0 ? ["claude", "gemini", "chatgpt"] : ["chatgpt", "claude", "gemini"];
+    var order = a.task === "docs" && a.budget === 0 ? ["claude", "gemini", "chatgpt"] : (detail(a) || {}).vector ? ["claude", "chatgpt", "gemini"] : ["chatgpt", "claude", "gemini"];
     return order.filter(function (id) { return has(a, id); });
   }
   /* General assistants for confidential work outside Drexel: only plans whose terms keep content out of training.
@@ -96,8 +100,8 @@
     if (!isDrexel(a) && has(a, "gemini") && !has(a, "copilot")) ids = ids.filter(function (id) { return id !== "m365"; }); // an add-on to a rival platform
     function lift(test) { ids = ids.filter(test).concat(ids.filter(function (id) { return !test(id); })); }
     if (isDrexel(a)) {
-      if (!t.engineering) lift(function (id) { return T[id].provided === true; });
-    } else if (!t.engineering && !src.specialist) {
+      if (!engineering(a)) lift(function (id) { return T[id].provided === true; });
+    } else if (!engineering(a) && !src.specialist) {
       var mine = [];
       Object.keys(OWNED).forEach(function (k) { if (has(a, k)) mine = mine.concat(OWNED[k]); });
       lift(function (id) { return mine.indexOf(id) >= 0; });
@@ -114,10 +118,14 @@
     if (a.data === "blocked") return { type: "none", code: "data", head: "Keep this information out of AI", why: "It's confidential or personal, and you don't have clear permission to share it. That holds for any AI tool." };
     var t = task(a), d = detail(a), all = shortlist(a);
     var src = d || t;
-    var safe = t.engineering && a.data === "conf" ? [] : all.filter(function (id) { return dataOK(id, a) && !(a.data === "conf" && src.special && GENERAL.indexOf(id) >= 0); });
+    var safe = engineering(a) && a.data === "conf" ? [] : all.filter(function (id) { return dataOK(id, a) && !(a.data === "conf" && src.special && GENERAL.indexOf(id) >= 0); });
     if (!safe.length) return { type: "none", code: "fit", head: "No AI tool here fits this information", why: "None of the tools we list for this job is cleared for confidential information. Keep the confidential version out of AI." };
     var fit = safe.filter(function (id) { return budgetOK(id, a); });
-    if (!fit.length) return { type: "none", code: "budget", head: "Nothing we list fits that budget", why: "The closest match is " + T[safe[0]].name + ", which costs more than you chose or has no price we could confirm. Doing it without a new AI tool may be the better value." };
+    if (!fit.length) {
+      var closest = T[safe[0]].name + (costOf(safe[0], a) === "?" ? ", but we couldn't confirm its price." : ", which costs more than you chose.");
+      if (d && d.free) return { type: "none", code: "budget", head: "Use a free program instead of AI", why: d.free + " The closest AI match on our list is " + closest };
+      return { type: "none", code: "budget", head: "Nothing we list fits that budget", why: "The closest match is " + closest + " Doing it without a new AI tool may be the better value." };
+    }
     var picks = fit.slice(0, RANKS);
     return { type: "pick", picks: picks, why: picks.map(function (id, i) { return reason(picks, i, a) + also(id, a); }), gap: d && d.gap };
   }
@@ -197,9 +205,9 @@
     if (a.allowed === "unsure") out.push("Ask whoever is responsible for this work whether AI is allowed, before you start.");
     if (a.learn === "both") out.push("Try it yourself first, then compare. You'll learn more, and you'll spot mistakes.");
     if (a.check === "other") out.push("Agree now who will check the result, and give them time to do it.");
-    if (t.engineering && general(id)) out.push("Use a general assistant to explain or question the method. Don't take the final number from it.");
-    if (t.engineering || t.checkMath) out.push("Check every number by hand, by an order-of-magnitude estimate or by a second method. Responsible charge stays with a person.");
-    if (a.who === "h" && t.engineering) out.push("Before you build, have the structure and any permit checked by someone qualified.");
+    if (engineering(a) && general(id)) out.push("Use a general assistant to explain or question the method. Don't take the final number from it.");
+    if (engineering(a) || t.checkMath) out.push("Check every number by hand, by an order-of-magnitude estimate or by a second method. Responsible charge stays with a person.");
+    if (a.who === "h" && engineering(a)) out.push("Before you build, have the structure and any permit checked by someone qualified.");
     if (a.who === "s") out.push("Write down which tool you used, what for, and who checked it. You'll need that for your report.");
     return out;
   }
@@ -236,20 +244,20 @@
   function brief(a, r, urls) {
     var L = ["TOOL CHOICE BRIEF", "From the Tool Choice Partner, AI Tools and Use (" + urls.site + "). Tool facts last verified " + P.VERIFIED + ".", "", "MY SITUATION"];
     answered(a).forEach(function (q) { L.push("- " + SHORT[q.id] + ": " + answerText(q, a)); });
-    L.push("- The task in my own words: [add a sentence or two here, with no names or confidential details]", "", "WHAT THE PARTNER SUGGESTED");
+    L.push("- The task in my own words: [say what you're starting from and what you need at the end, with no names or confidential details]", "", "WHAT THE PARTNER SUGGESTED");
     if (r.type === "pick") {
       if (r.picks.length === 1) L.push("(Only one tool on the Partner's list fits my answers.)");
       r.picks.forEach(function (id, i) { L.push((i + 1) + ". " + T[id].name + " (" + costLabel(id, a).toLowerCase() + "). " + T[id].why + " Why " + ORDINAL[i] + ": " + r.why[i]); });
       L.push("- Without AI: " + noAI(a), "- Cautions: " + cautions(a, r).join(" "), "- First test: " + firstTest(a));
     } else L.push("- " + r.head + ". " + r.why, "- Without AI: " + noAI(a));
     L.push("", "WHAT I WANT FROM YOU",
-      "1. Interview me first: one round of up to five short questions about anything above that's unclear. Don't ask for names or confidential details.",
+      "1. Interview me first: one round of up to five short questions about anything above that's unclear. Don't ask for names or confidential details. If I left the task line blank, ask about that first.",
       "2. Challenge the suggestion. Say where it's weak for my situation.",
-      "3. Compare the best options in a table. Include tools that aren't listed here, and include using no AI.",
-      "4. For each tool, check the vendor's own page for the price, the limits of the free plan, and whether my inputs or results can be used to improve or train the service. Put the web address of the page beside each fact, with the date. If you can't confirm something, say so.",
+      "3. Compare the best options in a table. Look first at the assistants I already use and at free programs. Include tools that aren't listed here, and include using no AI.",
+      "4. For each tool, check the vendor's own page for the price, the limits of the free plan, and whether my inputs or results can be used to improve or train the service. Put the full web address of the page beside each fact, with the date you opened it. If you didn't open a page, write \"not checked\" instead of a date. Don't say a tool can do my task unless its own page says so or you mark it as untested.",
       "5. If my answers to you change or contradict anything in this brief, point that out and say how it changes the ranking. Don't treat it as a mistake in the brief; I may have changed my mind.",
-      "6. Rank up to three, and say why each one is placed where it is. Commit to one as first; don't offer a tie. Tell me what would change the order, and give me a small first test.",
-      "7. After the interview, keep your answer under 400 words, including the table, with the ranking first. Offer more detail, but give it only if I ask.");
+      "6. Rank up to three, and say why each one is placed where it is. Give each place to one named product, not a group such as \"ChatGPT / Claude / Gemini\", and don't offer a tie. Tell me what would change the order, and give me a small first test.",
+      "7. After the interview, keep your answer under 400 words, including the table but not the web addresses, with the ranking first. Offer more detail, but give it only if I ask.");
     if (isDrexel(a)) L.push("8. Put Drexel-provided tools first. Keep personal and Drexel proprietary information out of any other tool.");
     L.push("", "MORE INFORMATION", "- Tool list and advice: " + urls.site, "- Gemini Notebook that answers from the same sources: " + urls.notebook);
     return L.join("\n");

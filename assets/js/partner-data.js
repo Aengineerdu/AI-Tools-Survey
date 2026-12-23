@@ -46,6 +46,7 @@ window.PARTNER = {
     adobe: { name: "Adobe Firefly (through Drexel)", cost: { s: 0, f: 0, n: "?", p: "?" }, provided: true, level: "M", url: "https://drexel.edu/provost/ai/tools", why: "Makes images from a description or a sketch you upload. Students reach it through Adobe Express Premium; faculty and professional staff also have Creative Cloud.", care: "Label AI images, and don't present them as site photos or design evidence." },
     banana: { name: "Nano Banana 3 (in Gemini)", cost: { s: 0, f: 0, n: 0, p: 0 }, level: "L", url: "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/", why: "Creates an image or changes one part of an image you upload.", care: "Label AI images, and don't present them as site photos or design evidence." },
     midjourney: { name: "Midjourney", cost: { s: 1, f: 1, n: 1, p: 1 }, level: "L", url: "https://docs.midjourney.com/docs/plans", why: "Strong for concept imagery and mood boards.", care: "Images are public unless you pay for a plan with private mode." },
+    recraft: { name: "Recraft", cost: { s: 0, f: 0, n: 0, p: 0 }, level: "N", url: "https://www.recraft.ai/docs/plans-and-billing/commercial-rights-and-ownership", why: "Makes editable vector images from a description, turns a picture into a vector, and exports SVG and PDF.", care: "On the free plan your images are public, belong to Recraft and can't be used commercially, and Recraft may use them to train its models." },
     vizcom: { name: "Vizcom", cost: { s: 0, f: 0, n: 0, p: 0 }, level: "N", url: "https://www.vizcom.com/pricing", why: "Turns a rough sketch into a rendering that follows your lines.", care: "On Vizcom's free plans, your images may be used to improve its service. Label renderings as AI-generated." },
     veras: { name: "Chaos Veras", cost: { s: "?", f: "?", n: "?", p: "?" }, level: "N", url: "https://www.chaos.com/veras", why: "Renders options from your Revit or SketchUp model while keeping its geometry.", care: "Label renderings as AI-generated." },
     flow: { name: "Google Flow", cost: { s: 1, f: 1, n: 1, p: 1 }, level: "N", url: "https://labs.google/fx/tools/flow", why: "Turns text, images or clips into short videos.", care: "Label AI-generated video when you share it." },
@@ -111,6 +112,7 @@ window.PARTNER = {
     canvas: "you want to work inside Gemini", artifacts: "you want to work inside Claude",
     napkin: "you have a paragraph and need a diagram of it", miro: "several people will work on it together",
     adobe: "you also need to edit the image", banana: "you want to change one part of an image by describing it", midjourney: "mood matters more than accuracy",
+    recraft: "you want to turn a picture into a vector, or want a more illustrated style",
     vizcom: "you're starting from a hand sketch", veras: "you already have a Revit or SketchUp model",
     flow: "you need new footage rather than edits to your own", descript: "you've already recorded the video or audio", elevenlabs: "you need narration rather than pictures",
     julius: "you want charts and the code behind them", m365: "you want AI inside Excel itself", powerbi: "other people need a live dashboard",
@@ -138,7 +140,7 @@ window.PARTNER = {
     canva: "it's a broad design tool rather than one made just for this", gamma: "eligible nonprofits get more from Canva at no cost",
     miro: "it's a shared workspace first and a diagram or task tool second",
     banana: "it's a general image tool, so it may not hold to your design's geometry",
-    elevenlabs: "it makes sound, not pictures",
+    elevenlabs: "it makes sound, not pictures", recraft: "it's one more tool to learn, and its free plan makes your images public",
     skyciv: "we haven't reviewed its AI features yet", wolfram: "it does the math but doesn't model a structure",
     civil3d: "water modeling is only part of what it does", arcgis: "it maps and analyzes locations but isn't a traffic model",
     forma: "it's for early design, not detailed work", matlab: "it helps most if you already write MATLAB code",
@@ -168,6 +170,7 @@ window.PARTNER = {
       { id: "diagram", label: "A diagram or infographic", special: true, list: ["napkin", "miro", "canva"] } ] },
     { id: "image", label: "Make an image or video", ask: "What do you need?", instead: "Use your own photos or sketches, or a licensed stock image.", noGA: true, details: [
       { id: "picture", label: "A picture or illustration", list: ["adobe?drexel", "banana", "midjourney"] },
+      { id: "vector", label: "A vector graphic or line drawing (SVG)", list: ["GA", "recraft"], vector: true, noGA: true, instead: "Draw it in Inkscape, a free vector drawing program. It can also trace a scanned sketch into editable lines.", gap: "Ask a general assistant for the drawing as an SVG file, and expect simple shapes. We haven't tested how accurately any of them traces a sketch, so compare the proportions with your original." },
       { id: "render", label: "A rendering of a design", instead: "Render your sketch by hand with tone and color, or draw over a photo of the site.", specialist: true, list: ["adobe?drexel", "vizcom", "veras", "banana", "midjourney"] },
       { id: "video", label: "A video or narration", instead: "Film and narrate it on a phone, then trim it in the phone's own editor.", list: ["descript", "flow", "elevenlabs"] } ] },
     { id: "data", label: "Analyze data", ask: "What kind of data?", instead: "Use formulas, a pivot table or a chart in your spreadsheet. You can trace every number.", details: [
@@ -182,10 +185,13 @@ window.PARTNER = {
       { id: "elec", label: "Electrical power", list: ["etap", "GA"] },
       { id: "math", label: "General math or code", list: ["GA", "wolfram", "matlab"] },
       { id: "gap", label: "Geotechnical or air quality", list: ["GA", "wolfram"], gap: "The tool sheet doesn't list a geotechnical or air-quality tool with a confirmed AI feature yet, so this is a general suggestion." } ] },
-    { id: "draw", label: "Draw, model or review a design", only: ["s", "f", "p", "h"], ask: "What are you working on?", engineering: true, noGA: true, instead: "Use your CAD or BIM software with its AI features off, and have a teammate review the drawings.", details: [
+    { id: "draw", label: "Draw, model or review a design", only: ["s", "f", "p", "h"], ask: "What are you working on?", engineering: true, noGA: true, instead: "Use your CAD or BIM software with its AI features off, and have someone else review the drawings.", details: [
       { id: "bim", label: "A building model", list: ["revit", "forma"] },
       { id: "civil", label: "Site or road design", list: ["civil3d", "openroads"] },
-      { id: "cad", label: "2D drawings", list: ["autocad", "revit"] },
+      { id: "cad", label: "A dimensioned 2D drawing (CAD)", list: ["autocad", "revit"], free: "LibreCAD, a free 2D CAD program, makes dimensioned drawings without AI.",
+        instead: "Use LibreCAD, a free 2D CAD program, or the CAD software you already have with its AI features off. If you're starting from an image, insert it on its own layer, scale it to one dimension you know and check it against a second. Then trace over it and add the dimensions.",
+        gap: "Starting from an image? Scale it to one dimension you know and check it against a second before you trace. Don't let AI read sizes from the picture." },
+      { id: "vector", label: "A vector graphic or line drawing (SVG)", engineering: false, list: ["GA", "recraft"], vector: true, noGA: true, instead: "Draw it in Inkscape, a free vector drawing program. It can also trace a scanned sketch into editable lines.", gap: "Ask a general assistant for the drawing as an SVG file, and expect simple shapes. We haven't tested how accurately any of them traces a sketch, so compare the proportions with your original." },
       { id: "review", label: "Checking a drawing set", list: ["bluebeam", "revit"] },
       { id: "layout", label: "Early site and massing options", list: ["forma", "testfit"] },
       { id: "seq", label: "Construction sequence", list: ["synchro"] } ] },
