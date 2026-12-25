@@ -8,7 +8,7 @@ defaults:
   - scope: { path: "" }
     values: { layout: default }
 notebook_url: "https://notebook.google.com/notebook/c42a6f20-5e30-4c66-9d6e-b5325b32afff"
-notebook_refreshed: "December 22, 2026"
+notebook_refreshed: "December 25, 2026"
 teamwork_url: "https://aengineerdu.github.io/Teamwork-Partner/"
 solutions_url: "https://aengineerdu.github.io/Solution-Alternatives-Partner/"
 sheet_url: "https://docs.google.com/spreadsheets/d/1qIju2AEzLGq99fOQ1mtxtEO8Ue4ASEoGhTqbqimI1tM"
