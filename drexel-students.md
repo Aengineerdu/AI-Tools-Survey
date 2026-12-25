@@ -66,15 +66,15 @@ This is an illustrative example. The final CAEE wording will be posted here when
 
 Early in the project, agree with your advisor how your team will use AI: which tools, for which tasks, and how you’ll check the output. Revisit it at each milestone.
 
-## 7. Jim Mitchell’s ChatGPT plugins (in development)
+## 7. Jim Mitchell’s Partners (in development)
 
-Jim has built three ChatGPT plugins for senior design. All three are in testing. They can be accessed through Drexel's ChatGPT community plugins.
+Jim has built three Partners for senior design teams, all in testing. Each is a ChatGPT plugin, available through Drexel’s ChatGPT community plugins. Two now have web versions, with no sign-in: you answer questions on the page, then paste the brief it writes into ChatGPT Edu or another assistant your course allows.
 
-| Plugin | Use it for |
-| --- | --- |
-| Needs Specification Partner | Defining the client’s and the project’s needs and goals at the start |
-| Teamwork Partner | Team charter, workload, schedule recovery, dealing with issues |
-| Solutions Alternatives Partner | Generating and comparing design alternatives, starting from a needs specification |
+| Partner | Use it for | Web version |
+| --- | --- | --- |
+| Needs Specification Partner | Defining the client’s and the project’s needs and goals at the start | Plugin only |
+| Teamwork Partner | Team charter, workload, schedule recovery, dealing with issues | [Open Teamwork Partner]({{ site.teamwork_url }}) |
+| Solution Alternatives Partner | Generating and comparing design alternatives, ideally starting from a needs specification | [Open Solution Alternatives Partner]({{ site.solutions_url }}) |
 {: tabindex="0"}
 
 *Questions about any of this? Ask your advisor, or ask the [Gemini Notebook]({{ '/notebook/' | relative_url }}).*
