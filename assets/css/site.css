@@ -53,7 +53,7 @@ main.wide { max-width:1200px; margin:0 auto; padding:3.5rem 5vw 4rem; }
 .btn-primary { background:var(--tomato); color:#fff; } .btn-primary:hover { background:#A8401F; color:#fff; }
 .btn-secondary { background:#fff; border:2px solid var(--teal); color:var(--teal); }
 .partners { margin-top:2.5rem; } .partners h2 { margin:0 0 .9rem; font-size:1.6rem; } .partners .fine { margin-top:.7rem; }
-.partner-cards { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1rem 1.25rem; }
+.partner-cards { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1rem 1.25rem; } .partner-cards.one { grid-template-columns:minmax(0,1fr); }
 .partner-card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:1.1rem 1.4rem; }
 .partner-card h3 { font-family:var(--serif); font-size:1.35rem; margin:0 0 .35rem; } .partner-card p { margin:0; font-size:1rem; line-height:1.5; }
 .partner-card .time { color:var(--muted); }

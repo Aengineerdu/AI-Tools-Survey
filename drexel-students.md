@@ -68,13 +68,13 @@ Early in the project, agree with your advisor how your team will use AI: which t
 
 ## 7. Jim Mitchell’s Partners (in development)
 
-Jim has built three Partners for senior design teams, all in testing. Each is a ChatGPT plugin, available through Drexel’s ChatGPT community plugins. Two now have web versions, with no sign-in: you answer questions on the page, then paste the brief it writes into ChatGPT Edu or another assistant your course allows.
+Jim has built three Partners for senior design teams, all in testing. Each is a web page with no sign-in: you answer questions on the page, then paste the brief it writes into ChatGPT Edu or another assistant your course allows. [See all three AI Partners]({{ site.partners_url }}) and which one to use now.
 
-| Partner | Use it for | Web version |
-| --- | --- | --- |
-| Needs Specification Partner | Defining the client’s and the project’s needs and goals at the start | Plugin only |
-| Teamwork Partner | Team charter, workload, schedule recovery, dealing with issues | [Open Teamwork Partner]({{ site.teamwork_url }}) |
-| Solution Alternatives Partner | Generating and comparing design alternatives, ideally starting from a needs specification | [Open Solution Alternatives Partner]({{ site.solutions_url }}) |
+| Partner | Use it for |
+| --- | --- |
+| Needs Specification Partner | Defining the client’s and the project’s needs and goals at the start |
+| Teamwork Partner | Team charter, workload, schedule recovery, dealing with issues |
+| Solution Alternatives Partner | Generating and comparing design alternatives, ideally starting from a needs specification |
 {: tabindex="0"}
 
 *Questions about any of this? Ask your advisor, or ask the [Gemini Notebook]({{ '/notebook/' | relative_url }}).*
